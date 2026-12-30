@@ -1,0 +1,9 @@
+[
+  [0.05, "impact-boom", 0.9],
+  [0.45, "whoosh-air", 0.7],
+  [1.20, "pop-blip", 0.8],
+  [1.55, "pop-blip", 0.8],
+  [1.90, "pop-blip", 0.8],
+  [2.95, "whoosh-deep", 0.8],
+  [5.00, "notify-bell", 0.8]
+]

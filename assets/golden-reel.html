@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · golden reel (lint-clean reference)</title>
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./anim.css">
+<link rel="stylesheet" href="./type3d.css">
+<link rel="stylesheet" href="./moves.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #05060a; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+           background: var(--ink); color: var(--paper); font-family: var(--font-display); }
+  /* hero captions respect the platform safe area */
+  .k-caps-hero .k-cap { padding: 0 192px 0 96px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="golden-reel" data-width="1080" data-height="1920"
+     data-fps="30" data-duration="8" class="k-pal-royal">
+
+  <div class="k-stripes" style="position:absolute;inset:0"></div>
+  <div class="k-light-key"></div>
+  <div class="k-bloom"></div>
+
+  <!-- 3D type hero -->
+  <div id="t1" data-contrast="off" style="position:absolute;left:96px;top:320px"></div>
+
+  <!-- list: points appear one by one as the voice says them -->
+  <div id="list" style="position:absolute;left:130px;top:930px;display:flex;flex-direction:column;gap:16px">
+    <div class="k-row" id="r0"><div class="k-badge" style="width:72px;height:72px;font-size:40px">1</div><div class="k-box-text" style="font-size:40px">Build it</div></div>
+    <div class="k-row" id="r1"><div class="k-badge" style="width:72px;height:72px;font-size:40px">2</div><div class="k-box-text" style="font-size:40px">Send it</div></div>
+    <div class="k-row" id="r2"><div class="k-badge" style="width:72px;height:72px;font-size:40px">3</div><div class="k-box-text" style="font-size:40px">Done</div></div>
+  </div>
+
+  <!-- chip that carries the eye (no lead ball) -->
+  <div class="k-pill k-pill-accent k-anim-glow" id="chip" style="position:absolute;left:600px;top:640px">next</div>
+  <div id="ld" style="position:absolute;left:760px;top:1090px;width:56px;height:56px"><div class="k-loader k-loader-ring k-anim-breathe" style="width:100%;height:100%"></div></div>
+  <div id="bars" style="position:absolute;left:600px;top:1000px;transform-origin:50% 100%">
+    <div class="k-bars" style="width:280px;height:200px"><div style="--h:.35"></div><div style="--h:.6"></div><div style="--h:.8"></div><div style="--h:1"></div></div>
+  </div>
+
+  <!-- end card -->
+  <div id="end" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;opacity:0">
+    <div class="k-grad-border" style="padding:3px"><div style="padding:26px 44px;border-radius:31px"><div class="k-h2" style="font-size:64px">Follow for more</div></div></div>
+    <div class="k-pill k-pill-accent k-anim-float">kaku-motion-design</div>
+  </div>
+
+</div>
+
+<script src="./engine.js"></script>
+<script src="./moves.js"></script>
+<script src="./type3d.js"></script>
+<script src="./captions.js"></script>
+<script src="./anim.js"></script>
+<script>
+  const tl = new Timeline({ duration: 8 });
+
+  // 3D type + its hover
+  Type3D.mount('#t1', { text: 'MOTION', size: 150, depth: 30, look: 'accent', glow: true });
+  Type3D.attach(tl);
+  if (typeof KakuAnim !== 'undefined') KakuAnim.attach(tl);   // anim.css / anim.js
+
+  // 1 — hero rises (swift = expo-out)
+  Moves.add(tl, '#t1', 'rise', { at: 0, dur: .55 });
+
+  // 2 — a chip carries the eye across the frame
+  tl.keyframes('#chip', [
+    { t: 0.0, x: -520, y: -420, scale: .6, opacity: 0 },
+    { t: 0.4, x: -520, y: -420, scale: .6, opacity: 0 },
+    { t: 1.0, x: -120, y: -60, scale: 1, opacity: 1, ease: 'outExpo' },
+    { t: 2.2, x: 40, y: 200, ease: 'smooth' },
+    { t: 3.1, x: 90, y: 330, ease: 'settle' }
+  ]);
+  tl.fromTo('#ld', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }, { start: 1.9, dur: .4, ease: 'snappy' });
+  tl.fromTo('#bars', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1 }, { start: 2.0, dur: .5, ease: 'swift' });
+
+  // 3 — list rows appear one by one, with blur on the way in
+  Moves.add(tl, '#r0', 'slide-up', { at: 1.2, dur: .45, dist: 46 });
+  Moves.add(tl, '#r1', 'slide-up', { at: 1.55, dur: .45, dist: 46 });
+  Moves.add(tl, '#r2', 'slide-up', { at: 1.9, dur: .45, dist: 46 });
+
+  // 4 — snap zoom on the list when the voice says the third point
+  tl.keyframes('#list', [
+    { t: 2.9, scale: 1 },
+    { t: 3.05, scale: 1.08, ease: 'outExpo' },
+    { t: 3.5, scale: 1, ease: 'inOutCubic' }
+  ]);
+
+  // 5 — the list leaves, the end card lands and holds
+  Moves.exit(tl, '#list', 'blur-out', { at: 4.5, dur: .3 });
+  Moves.add(tl, '#end', 'pop', { at: 5.0, dur: .5 });
+
+  // captions: word-timed, hero style, 3D type
+  const caps = new Captions({ style: 'hero', className: 'k-text-3d' });
+  caps.set({ lines: [
+    { start: 0.3, end: 2.4, text: 'First, watch the motion build',
+      words: [ {w:'First',start:0.3,end:0.6}, {w:'watch',start:0.62,end:0.9}, {w:'the',start:0.92,end:1.0},
+               {w:'motion',start:1.02,end:1.4}, {w:'build',start:1.42,end:1.8} ] },
+    { start: 2.6, end: 4.4, text: 'Then send the file',
+      words: [ {w:'Then',start:2.6,end:2.85}, {w:'send',start:2.87,end:3.3}, {w:'the',start:3.32,end:3.4},
+               {w:'file',start:3.42,end:3.9} ] },
+  ] });
+  caps.attach(tl);
+
+  tl.seek(0);
+  window.__ready = Promise.resolve(true);
+</script>
+</body>
+</html>

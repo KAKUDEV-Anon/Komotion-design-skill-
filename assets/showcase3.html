@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · showcase 3 (light · glass · motion · media)</title>
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./anim.css">
+<link rel="stylesheet" href="./moves.css">
+<link rel="stylesheet" href="./type3d.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0b0b0f; }
+  #stage { position: relative; width: 1080px; background: var(--ink); color: var(--paper);
+           font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
+  .panel { position: relative; width: 1080px; height: 1350px; padding: 62px 64px; overflow: hidden;
+           background: radial-gradient(120% 80% at 50% 0%, #15151f 0%, #0b0b0f 62%); }
+  .pnum { font-size: 22px; letter-spacing: .3em; color: var(--accent); font-weight: 700; }
+  .ptitle { font-size: 62px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 30px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; align-content: flex-start; }
+  .tile { border: 1px solid rgba(255,255,255,.07); border-radius: 22px; background: rgba(255,255,255,.028);
+          padding: 22px 22px 16px; display: flex; flex-direction: column; justify-content: center;
+          align-items: center; gap: 14px; overflow: hidden; }
+  .tile .sample { display: flex; align-items: center; justify-content: center; width: 100%; flex: 1; position: relative; }
+  .tlabel { font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: #6e6e7c; }
+  .box { position: relative; width: 100%; height: 130px; border-radius: 16px; overflow: hidden; background: #1c1c28; }
+  .sw { width: 210px; height: 120px; border-radius: 18px; border: 1px solid rgba(255,255,255,.1);
+        display: flex; align-items: flex-end; gap: 8px; padding: 12px; }
+  .sw b { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+  .sw i { width: 26px; height: 26px; border-radius: 999px; display: block; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="showcase3" data-width="1080" data-height="13500" data-fps="1" data-duration="1"></div>
+<script src="./engine.js"></script>
+<script src="./wires.js"></script>
+<script>
+const stage = document.getElementById('stage');
+const panel = (num, title, body) => {
+  const sec = document.createElement('section');
+  sec.className = 'panel';
+  sec.innerHTML = `<div class="pnum">${num}</div><div class="ptitle">${title}</div>` + body;
+  stage.appendChild(sec);
+  return sec;
+};
+const tile = (label, html, w = 240, h = 220) =>
+  `<div class="tile" style="width:${w}px;height:${h}px"><div class="sample">${html}</div><div class="tlabel">${label}</div></div>`;
+
+/* ---- 14 · lighting layers ---- */
+const light = [
+  ['k-light-key', '<div class="box"><div class="k-light-key"></div></div>'],
+  ['k-light-rim', '<div class="box"><div class="k-light-rim"></div></div>'],
+  ['k-light-cone', '<div class="box"><div class="k-light-cone"></div></div>'],
+  ['k-bloom', '<div class="box"><div class="k-bloom"></div></div>'],
+  ['k-caustic', '<div class="box"><div class="k-caustic"></div></div>'],
+  ['k-vignette', '<div class="box" style="background:#7c5cff"><div class="k-vignette"></div></div>'],
+  ['k-iridescent', '<div class="k-h2 k-iridescent" style="font-size:56px">GLOW</div>'],
+  ['k-spotlight', '<div class="box"><div class="k-spotlight"></div></div>']
+];
+panel('14 / 23', 'Lighting layers', `<div class="grid">${light.map(([l, h]) => tile(l, h, 230, 200)).join('')}</div>`);
+
+/* ---- 15 · glow, shadow, edge ---- */
+const glow = [
+  ['k-glow-sm', '<div class="k-badge k-glow-sm">01</div>'],
+  ['k-glow-md', '<div class="k-badge k-glow-md">02</div>'],
+  ['k-glow-lg', '<div class="k-badge k-glow-lg">03</div>'],
+  ['k-glow-accent', '<div class="k-pill k-pill-accent k-glow-accent">glow</div>'],
+  ['k-shadow-soft', '<div class="k-card k-shadow-soft" style="width:140px;height:80px;padding:0"></div>'],
+  ['k-shadow-deep', '<div class="k-card k-shadow-deep" style="width:140px;height:80px;padding:0"></div>'],
+  ['k-edge-light', '<div class="k-card k-edge-light" style="width:150px;height:84px;padding:0"></div>'],
+  ['k-text-glow', '<div class="k-h2 k-text-glow" style="font-size:44px">GLOW</div>']
+];
+panel('15 / 23', 'Glow, shadow &amp; edge light', `<div class="grid">${glow.map(([l, h]) => tile(l, h, 230, 200)).join('')}</div>`);
+
+/* ---- 16 · palettes ---- */
+const pals = [
+  ['k-pal-ink', '#0b0b0f', '#7c5cff'], ['k-pal-cream', '#f6f1e7', '#ff5c39'], ['k-pal-mint', '#06120e', '#00e5a0'],
+  ['k-pal-sun', '#120d00', '#ffb800'], ['k-pal-blood', '#0d0507', '#ff2d55'], ['k-pal-ocean', '#04121c', '#00b3ff'],
+  ['k-pal-noir', '#05060a', '#00f0ff'], ['k-pal-royal', '#07051a', '#ffd400'], ['k-pal-moss', '#050f0a', '#00e676'],
+  ['k-pal-ember', '#0a0604', '#ff7a1a'], ['k-pal-crimson', '#0b0407', '#ff2d55'], ['k-pal-paper', '#f4f1ea', '#ff3b00'],
+  ['k-pal-ice', '#040a12', '#35d6ff'], ['k-pal-lime', '#070d02', '#b6ff00'], ['k-pal-magenta', '#0c0410', '#ff2bd6'],
+  ['k-pal-teal', '#02100f', '#00e0c6'], ['k-pal-sand', '#120e06', '#ffc24d'], ['k-pal-cobalt', '#04081f', '#4d7cff'],
+  ['k-pal-rose', '#0e0507', '#ff5470'], ['k-pal-forest', '#04120a', '#3ddc84'], ['k-pal-amber', '#100a00', '#ffab00'],
+  ['k-pal-slate', '#0a0d12', '#8fb4ff']
+];
+panel('16 / 23', 'Palettes — 22 presets',
+  `<div class="grid">${pals.map(([n, bg, ac]) =>
+    `<div class="sw" style="background:${bg}"><i style="background:${ac}"></i><b style="color:${n === 'k-pal-paper' ? '#0d0c0a' : '#f2f2f4'}">${n.replace('k-pal-', '')}</b></div>`).join('')}</div>`);
+
+/* ---- 17 · card motion & text selection ---- */
+const sel = `<span class="k-select">HTML
+  <span class="k-handle k-h-tl"></span><span class="k-handle k-h-tr"></span>
+  <span class="k-handle k-h-br"></span><span class="k-handle k-h-bl"></span></span>`;
+const selLong = `<span class="k-select-mask" style="font-size:21px;font-weight:700">HyperText Markup Language is HTML</span>`;
+panel('17 / 23', 'Card motion &amp; text selection',
+  `<div class="grid">
+     ${tile('k-select (handles)', sel, 300, 200)}
+     ${tile('k-select-mask (expanded)', selLong, 420, 200)}
+     ${tile('k-card-tilt (skewY −5°)', '<div class="k-card k-card-tilt" style="width:170px;height:90px;transform:skewY(-5deg) rotate(-2deg)"></div>', 300, 200)}
+     ${tile('k-card-squash (scaleY .72)', '<div class="k-card k-card-squash" style="width:170px;height:90px;transform:scaleX(1.22) scaleY(.72)"></div>', 300, 200)}
+     ${tile('k-select-box', '<div class="k-select-box" style="width:150px;height:60px"></div>', 300, 200)}
+     ${tile('card → tilt → squash', '<div class="k-card" style="width:170px;height:90px;transform:rotate(-3deg) scale(1.02)"></div>', 300, 200)}
+   </div>`);
+
+/* ---- 18 · liquid glass & 3D buttons ---- */
+panel('18 / 23', 'Liquid glass &amp; 3D buttons',
+  `<div class="grid">
+     ${tile('k-liquid', '<div style="position:relative;display:flex;align-items:center;justify-content:center"><div class="k-orb" style="position:absolute;width:150px;height:150px;opacity:.85"></div><div class="k-liquid" style="position:relative;padding:22px 26px;font-size:26px;font-weight:600">glass</div></div>', 300, 220)}
+     ${tile('k-liquid-pill', '<div style="position:relative;display:flex;align-items:center;justify-content:center"><div class="k-blob" style="position:absolute;width:130px;height:130px;opacity:.7"></div><div class="k-liquid k-liquid-pill" style="position:relative">pill</div></div>', 300, 220)}
+     ${tile('k-liquid-btn', '<div class="k-liquid-btn">Start</div>', 300, 220)}
+     ${tile('k-btn3d', '<div class="k-btn3d" style="font-size:24px;padding:16px 30px">Press</div>', 300, 220)}
+     ${tile('k-btn3d-dark', '<div class="k-btn3d k-btn3d-dark" style="font-size:24px;padding:16px 30px">Press</div>', 300, 220)}
+     ${tile('k-btn3d-press', '<div class="k-btn3d k-btn3d-press" style="font-size:24px;padding:16px 30px">Press</div>', 300, 220)}
+   </div>`);
+
+/* ---- 19 · hand, stripes, transitions ---- */
+panel('19 / 23', 'Hand cursor, stripes, page transitions',
+  `<div class="grid">
+     ${tile('k-hand', '<div class="k-hand"></div>', 230, 200)}
+     ${tile('k-cursor', '<div class="k-cursor"></div>', 230, 200)}
+     ${tile('k-stripes', '<div style="width:100%;height:130px;border-radius:16px;overflow:hidden" class="k-stripes k-stripes-dark" style="--stripe:rgba(255,212,0,.45)"></div>', 300, 200)}
+     ${tile('k-stripes-h', '<div style="width:100%;height:130px;border-radius:16px;overflow:hidden" class="k-stripes-h k-stripes-dark" style="--stripe:rgba(0,229,160,.45)"></div>', 300, 200)}
+     ${tile('k-stripes-v', '<div style="width:100%;height:130px;border-radius:16px;overflow:hidden" class="k-stripes-v k-stripes-dark" style="--stripe:rgba(255,45,85,.45)"></div>', 300, 200)}
+     ${tile('k-stripes-light', '<div style="width:100%;height:130px;border-radius:16px;overflow:hidden" class="k-stripes-light k-stripes-h" style="--stripe:rgba(255,59,0,.55)"></div>', 300, 200)}
+     ${tile('k-fold', '<div class="box"><div class="k-fold" style="transform:scaleX(.55)"></div></div>', 300, 200)}
+     ${tile('k-takeover', '<div class="box"><div class="k-takeover" style="transform:scaleY(.5)"></div></div>', 300, 200)}
+   </div>`);
+
+/* ---- 20 · loaders part 2 ---- */
+const ld2 = [
+  ['k-loader-radar', '<div class="k-loader k-loader-radar"></div>'],
+  ['k-loader-comet-2', '<div class="k-loader k-loader-comet-2"></div>'],
+  ['k-loader-dash', '<div class="k-loader k-loader-dash"></div>'],
+  ['k-loader-pie', '<div class="k-loader k-loader-pie"></div>'],
+  ['k-loader-chevron', '<div class="k-loader-chevron"></div>'],
+  ['k-loader-triangle', '<div class="k-loader-triangle"></div>'],
+  ['k-loader-hex', '<div class="k-loader-hex"></div>'],
+  ['k-loader-squares', '<div class="k-loader-squares"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'],
+  ['k-loader-clock', '<div class="k-loader k-loader-clock"></div>'],
+  ['k-loader-hourglass', '<div class="k-loader-hourglass"></div>'],
+  ['k-loader-rainbow', '<div class="k-loader k-loader-rainbow"></div>'],
+  ['k-loader-spinner', '<div class="k-loader-spinner"></div>']
+];
+panel('20 / 23', 'Loaders — part 2 of 50', `<div class="grid">${ld2.map(([l, h]) => tile(l, h, 210, 190)).join('')}</div>`);
+
+/* ---- 21 · animation utilities part 2 ---- */
+const an2 = [
+  ['k-anim-swing', '<div class="k-sticker k-anim-swing">swing</div>'],
+  ['k-anim-jitter', '<div class="k-badge k-anim-jitter">01</div>'],
+  ['k-anim-hop', '<div class="k-orb k-anim-hop" style="position:relative;width:80px;height:80px"></div>'],
+  ['k-anim-drift', '<div class="k-pill k-anim-drift">drift</div>'],
+  ['k-anim-shimmer', '<div class="k-grad-anim k-anim-shimmer" style="width:150px;height:60px;border-radius:14px"></div>'],
+  ['k-anim-glow', '<div class="k-badge k-anim-glow">glow</div>'],
+  ['k-anim-blink', '<div class="k-badge k-anim-blink">blink</div>'],
+  ['k-anim-flicker', '<div class="k-badge k-anim-flicker">flick</div>'],
+  ['k-anim-scan', '<div class="k-badge k-anim-scan">scan</div>'],
+  ['k-anim-tumble', '<div class="k-card k-anim-tumble" style="width:110px;height:80px;padding:0"></div>'],
+  ['k-anim-heartbeat', '<div class="k-orb k-anim-heartbeat" style="width:80px;height:80px"></div>'],
+  ['k-anim-rotate3d', '<div class="k-card k-anim-rotate3d" style="width:110px;height:80px;padding:0"></div>']
+];
+panel('21 / 23', 'Animation utilities — part 2 of 50', `<div class="grid">${an2.map(([l, h]) => tile(l, h, 210, 190)).join('')}</div>`);
+
+/* ---- 22 · media ---- */
+panel('22 / 23', 'Media &amp; content blocks',
+  `<div class="grid">
+     ${tile('k-quote-mark', '<div class="k-quote-mark" style="font-size:120px">“</div>', 230, 220)}
+     ${tile('k-polaroid', '<div class="k-polaroid" style="width:150px;padding:10px 10px 34px"><div class="k-photo"></div></div>', 230, 240)}
+     ${tile('k-thumb + k-play', '<div class="k-thumb" style="width:190px"><div class="k-play" style="width:56px;height:56px"></div></div>', 230, 220)}
+     ${tile('k-waveform', '<div class="k-waveform" style="width:170px;height:90px"><div style="--h:.3"></div><div style="--h:.8"></div><div style="--h:.5"></div><div style="--h:.9"></div><div style="--h:.4"></div><div style="--h:.7"></div></div>', 230, 220)}
+     ${tile('k-code', '<div class="k-code" style="font-size:16px;padding:14px 16px">const t = 1.25;\nrender(t);</div>', 230, 220)}
+     ${tile('k-terminal', '<div class="k-terminal" style="width:190px"><div class="k-bar"><span></span><span></span><span></span></div><div class="k-body" style="font-size:16px;padding:12px 14px">$ npm run render</div></div>', 230, 220)}
+     ${tile('k-float-chip', '<div class="k-float-chip">+12%</div>', 230, 200)}
+     ${tile('k-ticket · k-receipt', '<div style="display:flex;flex-direction:column;gap:10px;align-items:center"><div class="k-ticket" style="padding:12px 20px;font-size:18px;font-weight:700">ADMIT</div><div class="k-receipt" style="padding:10px 16px;font-size:15px">total 24.00</div></div>', 230, 220)}
+   </div>`);
+
+/* ---- 23 · wire styles ---- */
+panel('23 / 23', 'Wires — connector styles',
+  `<div class="rel" id="wireboard" style="position:relative;height:720px;border:1px solid rgba(255,255,255,.07);border-radius:26px;background:rgba(255,255,255,.02)">
+     <div class="k-grad-border" id="n1" style="position:absolute;left:40px;top:60px;width:220px;padding:3px"><div style="padding:16px 20px;font-size:22px;font-weight:700">A</div></div>
+     <div class="k-toast" id="n2" style="position:absolute;left:640px;top:60px;width:220px">B</div>
+     <div class="k-pill k-pill-accent" id="n3" style="position:absolute;left:40px;top:330px">C</div>
+     <div class="k-badge" id="n4" style="position:absolute;left:700px;top:330px">D</div>
+     <div class="k-float-chip" id="n5" style="position:absolute;left:380px;top:560px">E</div>
+   </div>
+   <div style="margin-top:18px;font-size:20px;color:#6e6e7c;letter-spacing:.05em">elbow · elbow-v · curve · straight · dashed · arrow · dots — re-routed every frame</div>`);
+
+/* wires */
+const wb = new WireLayer({ stage: '#wireboard' });
+wb.link('#n1', '#n2', { style: 'elbow', arrow: true, dots: true });
+wb.link('#n3', '#n4', { style: 'elbow-v', arrow: true, dots: true });
+wb.link('#n2', '#n4', { style: 'curve', bend: .2, arrow: true });
+wb.link('#n1', '#n5', { style: 'straight', dash: '10 10' });
+wb.link('#n3', '#n5', { style: 'curve', bend: -.18, arrow: true, color: 'var(--accent)' });
+wb.update(0);
+
+stage.style.height = (10 * 1350) + 'px';
+window.__seek = function () {};
+window.__ready = Promise.resolve(true);
+</script>
+</body>
+</html>

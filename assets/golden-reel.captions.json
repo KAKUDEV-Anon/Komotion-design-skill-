@@ -1,0 +1,64 @@
+{
+ "style": "hero",
+ "lines": [
+  {
+   "start": 0.3,
+   "end": 2.4,
+   "text": "First, watch the motion build",
+   "words": [
+    {
+     "w": "First",
+     "start": 0.3,
+     "end": 0.6
+    },
+    {
+     "w": "watch",
+     "start": 0.62,
+     "end": 0.9
+    },
+    {
+     "w": "the",
+     "start": 0.92,
+     "end": 1.0
+    },
+    {
+     "w": "motion",
+     "start": 1.02,
+     "end": 1.4
+    },
+    {
+     "w": "build",
+     "start": 1.42,
+     "end": 1.8
+    }
+   ]
+  },
+  {
+   "start": 2.6,
+   "end": 4.4,
+   "text": "Then send the file",
+   "words": [
+    {
+     "w": "Then",
+     "start": 2.6,
+     "end": 2.85
+    },
+    {
+     "w": "send",
+     "start": 2.87,
+     "end": 3.3
+    },
+    {
+     "w": "the",
+     "start": 3.32,
+     "end": 3.4
+    },
+    {
+     "w": "file",
+     "start": 3.42,
+     "end": 3.9
+    }
+   ]
+  }
+ ]
+}

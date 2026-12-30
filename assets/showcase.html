@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · asset showcase</title>
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./devices.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0b0b0f; }
+  #stage { position: relative; width: 1080px; background: var(--ink); color: var(--paper);
+           font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
+  .panel { position: relative; width: 1080px; height: 1350px; padding: 62px 64px; overflow: hidden;
+           background: radial-gradient(120% 80% at 50% 0%, #15151f 0%, #0b0b0f 62%); }
+  .pnum { font-size: 22px; letter-spacing: .3em; color: var(--accent); font-weight: 700; }
+  .ptitle { font-size: 62px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 30px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; align-content: flex-start; }
+  .tile { border: 1px solid rgba(255,255,255,.07); border-radius: 22px; background: rgba(255,255,255,.028);
+          padding: 26px 26px 20px; display: flex; flex-direction: column; justify-content: center;
+          align-items: center; gap: 16px; overflow: hidden; }
+  .tile .sample { display: flex; align-items: center; justify-content: center; width: 100%; flex: 1; }
+  .tlabel { font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: #6e6e7c; }
+  .rel { position: relative; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="showcase" data-width="1080" data-height="13500" data-fps="1" data-duration="1"></div>
+<script src="./wires.js"></script>
+<script>
+const P = [];
+
+P.push({ title: 'Type & text', tiles: [
+  ['k-h1', '<div class="k-h1" style="font-size:96px">Motion</div>', 420],
+  ['k-h1 · k-text-grad', '<div class="k-h1 k-text-grad" style="font-size:96px">Motion</div>', 420],
+  ['k-h2 · k-text-outline', '<div class="k-h2 k-text-outline" style="font-size:66px">Outline</div>', 420],
+  ['k-h2 · k-text-shadow', '<div class="k-h2 k-text-shadow" style="font-size:66px">Shadow</div>', 420],
+  ['k-h2 · k-text-glow', '<div class="k-h2 k-text-glow" style="font-size:66px">Glow</div>', 420],
+  ['k-text-grad-hot', '<div class="k-h2 k-text-grad-hot" style="font-size:66px">Hot</div>', 420],
+  ['k-h3 · k-serif', '<div class="k-h3 k-serif" style="font-size:58px">Serif</div>', 300],
+  ['k-body', '<div class="k-body">Body copy sits at 34 px</div>', 300],
+  ['k-caption', '<div class="k-caption">caption · tracked</div>', 300],
+  ['k-number', '<div class="k-number" style="font-size:120px">2.4M</div>', 300],
+  ['k-mono', '<div class="k-mono">const t = 1.25;</div>', 300],
+  ['k-highlight', '<span class="k-highlight" style="font-size:30px;font-weight:600">highlighted</span>', 300],
+  ['k-squiggle', '<div><div class="k-h3" style="font-size:44px">underlined</div><div class="k-squiggle" style="width:220px;margin-top:6px"></div></div>', 300]
+]});
+
+P.push({ title: '3D text', tiles: [
+  ['k-h1 · k-text-3d', '<div class="k-h1 k-text-3d" style="font-size:92px">Motion</div>', 420],
+  ['k-text-3d-accent', '<div class="k-h1 k-text-3d k-text-3d-accent" style="font-size:92px">Accent</div>', 420],
+  ['k-text-3d-warm', '<div class="k-h1 k-text-3d k-text-3d-warm" style="font-size:92px">Warm</div>', 420],
+  ['k-text-3d-deep', '<div class="k-h1 k-text-3d k-text-3d-deep" style="font-size:92px">Deep</div>', 420],
+  ['k-text-3d-tilt (in k-scene)', '<div class="k-scene"><div class="k-h1 k-text-3d k-text-3d-tilt" style="font-size:92px">Tilt</div></div>', 420],
+  ['3D text + gradient fill', '<div class="k-h1 k-text-3d" style="font-size:92px;background-image:linear-gradient(100deg,#fff,#7c5cff 55%,#00e5a0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Grad</div>', 420],
+  ['k-h2 · k-text-3d (small)', '<div class="k-h2 k-text-3d" style="font-size:54px">label</div>', 300],
+  ['k-h2 · k-text-3d-accent', '<div class="k-h2 k-text-3d k-text-3d-accent" style="font-size:54px">label</div>', 300],
+  ['extrude ≤ 12 px', '<div class="k-h3 k-text-3d" style="font-size:44px">small type</div>', 300],
+  ['animates: turn / press / rise', '<div class="k-h2 k-text-3d" style="font-size:54px">turn</div>', 300]
+]});
+
+P.push({ title: 'Devices — screens are live slots', raw: `
+  <div style="display:flex;gap:26px;align-items:flex-start">
+    <div style="zoom:.46"><div class="k-device k-device-phone"><div class="k-screen" id="sh-phone"></div></div></div>
+    <div style="zoom:.36"><div class="k-device k-device-tablet"><div class="k-screen" id="sh-tablet"></div></div></div>
+    <div style="zoom:.52"><div class="k-device k-device-watch">
+      <div class="k-band k-band-top"></div>
+      <div class="k-case"><div class="k-screen" id="sh-watch"></div></div>
+      <div class="k-band k-band-bottom"></div>
+    </div></div>
+  </div>
+  <div style="display:flex;gap:26px;align-items:flex-start;margin-top:26px">
+    <div style="zoom:.52"><div class="k-device k-device-laptop">
+      <div class="k-lid"><div class="k-screen" id="sh-laptop"></div></div>
+      <div class="k-base"></div>
+    </div></div>
+    <div style="zoom:.5"><div class="k-browser">
+      <div class="k-bar"><i class="k-dot"></i><i class="k-dot"></i><i class="k-dot"></i><div class="k-url">yourbrand.com</div></div>
+      <div class="k-screen" id="sh-browser"></div>
+    </div></div>
+  </div>
+  <div style="zoom:.52;margin-top:22px"><div class="k-device k-device-monitor">
+    <div class="k-panel"><div class="k-screen" id="sh-monitor"></div></div>
+    <div class="k-neck"></div><div class="k-foot"></div>
+  </div></div>
+  <div style="margin-top:18px;font-size:22px;color:#6e6e7c;letter-spacing:.06em">
+    devices.js — Devices.html() · Devices.image() · Devices.video() — the screen is a live slot
+  </div>
+`});
+
+P.push({ title: 'Blocks & popups', tiles: [
+  ['k-card', '<div class="k-card" style="width:260px"><div class="k-h3" style="font-size:38px">Glass card</div></div>', 300],
+  ['k-card-solid', '<div class="k-card-solid" style="width:260px"><div class="k-h3" style="font-size:38px">Solid card</div></div>', 300],
+  ['k-pill · k-pill-accent', '<div class="k-row"><div class="k-pill">new</div><div class="k-pill k-pill-accent">live</div></div>', 420],
+  ['k-badge · k-sticker', '<div class="k-row"><div class="k-badge">01</div><div class="k-sticker">POP!</div></div>', 420],
+  ['k-toast', '<div class="k-toast" style="width:380px">Saved to library</div>', 420],
+  ['k-callout', '<div class="k-callout">this is the point</div>', 420],
+  ['k-stat', '<div class="k-stat"><div class="v" style="font-size:80px">2.4M</div><div class="l">views</div></div>', 300],
+  ['k-quote', '<div class="k-quote" style="font-size:38px">“Make it mean it.”</div>', 300],
+  ['k-button', '<div class="k-button">Start →</div>', 300],
+  ['k-tag', '<div class="k-tag">SALE</div>', 300],
+  ['k-ticket', '<div class="k-ticket" style="width:220px;padding:20px 26px;font-size:24px;font-weight:700">ADMIT ONE</div>', 300],
+  ['k-receipt', '<div class="k-receipt" style="width:230px;padding:18px 22px;font-size:20px;line-height:1.5">total 24.00</div>', 300],
+  ['k-float-chip', '<div class="k-float-chip">+12%</div>', 300],
+  ['k-glass', '<div class="k-glass" style="width:240px;padding:24px;font-size:30px;font-weight:600">glass pane</div>', 300],
+  ['k-price-card', '<div class="k-price-card" style="width:250px;padding:26px"><div class="k-price" style="font-size:64px">$29</div><div class="k-per">per month</div></div>', 300],
+  ['k-feature-card', '<div class="k-feature-card" style="width:250px;padding:24px"><div class="k-icon">✦</div><div class="k-title" style="font-size:30px">Fast</div></div>', 300],
+  ['k-testimonial', '<div class="k-testimonial" style="width:250px;padding:24px"><div class="k-text" style="font-size:26px">It just works.</div><div class="k-who">A. Rao</div></div>', 300],
+  ['k-stat-card', '<div class="k-stat-card" style="width:250px;padding:24px"><div class="k-value" style="font-size:64px">98%</div><div class="k-label">uptime</div></div>', 300]
+]});
+
+P.push({ title: 'Lines & wires', raw: `
+  <div class="grid" style="margin-bottom:26px">
+    <div class="tile" style="width:300px"><div class="sample"><div class="k-line k-line-h k-line-glow" style="width:220px"></div></div><div class="tlabel">k-line-h</div></div>
+    <div class="tile" style="width:300px"><div class="sample"><div class="k-line k-line-h k-line-grad" style="width:220px"></div></div><div class="tlabel">k-line-grad</div></div>
+    <div class="tile" style="width:300px"><div class="sample"><div class="k-line-rule" style="width:220px"></div></div><div class="tlabel">k-line-rule</div></div>
+  </div>
+  <div class="rel" id="wirebox" style="height:640px;border:1px solid rgba(255,255,255,.07);border-radius:26px;background:rgba(255,255,255,.02)">
+    <div class="k-grad-border" id="wa" style="position:absolute;left:40px;top:40px;width:300px;padding:3px"><div style="padding:22px 26px"><div class="k-h3" style="font-size:34px">Card A</div><div class="k-caption">source</div></div></div>
+    <div class="k-toast" id="wb" style="position:absolute;left:640px;top:150px;width:330px">Popup node</div>
+    <div class="k-scene" style="position:absolute;left:60px;top:390px">
+      <div class="k-cube" id="wc" style="transform:rotateX(-16deg) rotateY(28deg)">
+        <div class="k-face k-face-front">F</div><div class="k-face k-face-back">B</div>
+        <div class="k-face k-face-right">R</div><div class="k-face k-face-left">L</div>
+        <div class="k-face k-face-top">T</div><div class="k-face k-face-bottom">D</div>
+      </div>
+    </div>
+    <div class="k-float-chip" id="wd" style="position:absolute;right:70px;bottom:70px">3D popup</div>
+  </div>
+  <div style="margin-top:22px;font-size:22px;color:#6e6e7c;letter-spacing:.06em">
+    wires.js — elbow · curve · straight · dashed · arrowheads · dots · draw-on · re-routed every frame
+  </div>
+`});
+
+P.push({ title: 'Gradients & backgrounds', tiles: [
+  ['k-bg-mesh', '<div class="k-bg-mesh" style="width:100%;height:150px;border-radius:18px"></div>', 420],
+  ['k-bg-aurora', '<div class="k-bg-aurora" style="width:100%;height:150px;border-radius:18px"></div>', 420],
+  ['k-bg-spot', '<div class="k-bg-spot" style="width:100%;height:150px;border-radius:18px"></div>', 420],
+  ['k-bg-conic', '<div class="k-bg-conic" style="width:100%;height:150px;border-radius:18px"></div>', 420],
+  ['k-bg-linear', '<div class="k-bg-linear" style="width:100%;height:150px;border-radius:18px"></div>', 420],
+  ['k-grad-anim', '<div class="k-grad-anim" style="width:100%;height:150px;border-radius:18px"></div>', 420],
+  ['k-grad-soft', '<div class="k-grad-soft" style="width:100%;height:120px;border-radius:18px"></div>', 300],
+  ['k-grad-conic', '<div class="k-grad-conic" style="width:150px;height:150px;border-radius:999px"></div>', 300],
+  ['k-grad-conic-text', '<div class="k-h2 k-grad-conic-text" style="font-size:60px">conic</div>', 300],
+  ['k-grad-border', '<div class="k-grad-border" style="width:200px"><div style="padding:22px 24px;font-size:26px;font-weight:600">ring</div></div>', 300],
+  ['k-grad-halo', '<div style="position:relative;width:150px;height:90px"><div class="k-grad-halo"></div><div class="k-card" style="position:relative;width:100%;height:100%;padding:0;border-radius:22px;background:rgba(255,255,255,.1)"></div></div>', 300],
+  ['k-text-grad', '<div class="k-h2 k-text-grad" style="font-size:54px">text</div>', 300]
+]});
+
+P.push({ title: 'Textures & surfaces', tiles: [
+  ['k-grain', '<div class="rel" style="width:100%;height:140px;border-radius:16px;background:#1a1a24;overflow:hidden"><div class="k-grain"></div></div>', 420],
+  ['k-scanlines', '<div class="rel" style="width:100%;height:140px;border-radius:16px;background:#1a1a24;overflow:hidden"><div class="k-scanlines"></div></div>', 420],
+  ['k-halftone', '<div class="rel" style="width:100%;height:140px;border-radius:16px;background:#1a1a24;overflow:hidden"><div class="k-halftone"></div></div>', 420],
+  ['k-dots', '<div class="rel" style="width:100%;height:140px;border-radius:16px;background:#1a1a24;overflow:hidden"><div class="k-dots"></div></div>', 420],
+  ['k-grid', '<div class="rel" style="width:100%;height:140px;border-radius:16px;background:#1a1a24;overflow:hidden"><div class="k-grid"></div></div>', 420],
+  ['k-vignette', '<div class="rel" style="width:100%;height:140px;border-radius:16px;background:#7c5cff;overflow:hidden"><div class="k-vignette"></div></div>', 420],
+  ['k-noise-card', '<div class="k-noise-card" style="width:220px;padding:24px;font-size:26px;font-weight:600">noise</div>', 300],
+  ['k-grid-card', '<div class="k-grid-card" style="width:220px;padding:24px;font-size:26px;font-weight:600">grid</div>', 300],
+  ['k-spot-card', '<div class="k-spot-card" style="width:220px;padding:24px;font-size:26px;font-weight:600">spot</div>', 300],
+  ['k-sheen', '<div class="rel" style="width:220px;height:120px;border-radius:18px;background:#1a1a24;overflow:hidden"><div class="k-sheen"></div></div>', 300]
+]});
+
+P.push({ title: 'Shapes & decor', tiles: [
+  ['k-blob', '<div class="k-blob" style="width:150px;height:150px"></div>', 300],
+  ['k-orb', '<div class="k-orb" style="width:150px;height:150px"></div>', 300],
+  ['k-ring', '<div class="k-ring" style="width:150px;height:150px;border-width:12px"></div>', 300],
+  ['k-starburst', '<div class="k-starburst" style="width:150px;height:150px"></div>', 300],
+  ['k-arrow-right', '<div class="k-arrow-right"></div>', 300],
+  ['k-squiggle', '<div class="k-squiggle"></div>', 300],
+  ['k-cursor', '<div class="k-cursor"></div>', 300],
+  ['k-keycap', '<div class="k-keycap">⌘K</div>', 300],
+  ['k-play', '<div class="k-play"></div>', 300],
+  ['k-tape', '<div class="k-tape" style="width:150px"></div>', 300],
+  ['k-corner-ribbon', '<div class="rel" style="width:170px;height:110px;border-radius:14px;background:#1a1a24;overflow:hidden"><div class="k-corner-ribbon" style="font-size:15px;width:150px;top:14px;right:-40px">NEW</div></div>', 300],
+  ['k-tag · k-ticket', '<div class="k-row"><div class="k-tag" style="font-size:20px;padding:8px 18px 8px 30px">TAG</div></div>', 300]
+]});
+
+P.push({ title: 'UI parts & data', tiles: [
+  ['k-toggle', '<div class="k-toggle k-toggle-on"><span class="k-thumb"></span></div>', 300],
+  ['k-slider', '<div class="k-slider" style="width:200px"><div class="k-fill"></div><div class="k-thumb"></div></div>', 300],
+  ['k-check', '<div class="k-check"></div>', 300],
+  ['k-progress-ring', '<div class="k-progress-ring" style="width:140px;height:140px"><div style="font-size:30px;font-weight:800">70%</div></div>', 300],
+  ['k-stars', '<div class="k-stars">★★★★★</div>', 300],
+  ['k-avatar-stack', '<div class="k-avatar-stack"><div>A</div><div>B</div><div>C</div></div>', 300],
+  ['k-notif-dot', '<div class="k-badge k-notif-dot">01</div>', 300],
+  ['k-marquee', '<div class="k-marquee" style="width:240px"><div>MOTION · DESIGN · CODE ·</div></div>', 300],
+  ['k-steps', '<div class="k-steps"><span class="k-on"></span><span></span><span></span><span></span></div>', 300],
+  ['k-timeline', '<div class="k-timeline" style="font-size:22px"><div>one</div><div>two</div></div>', 300],
+  ['k-bars', '<div class="k-bars" style="width:200px;height:120px"><div style="--h:.4"></div><div style="--h:.8"></div><div style="--h:.55"></div><div style="--h:1"></div></div>', 300],
+  ['k-donut', '<div class="k-donut" style="width:130px;height:130px"></div>', 300],
+  ['k-waveform', '<div class="k-waveform" style="width:220px;height:90px"><div style="--h:.3"></div><div style="--h:.7"></div><div style="--h:.5"></div><div style="--h:.9"></div><div style="--h:.4"></div><div style="--h:.8"></div><div style="--h:.3"></div><div style="--h:.6"></div></div>', 300],
+  ['k-code', '<div class="k-code" style="font-size:18px;padding:16px 18px">const t = 1.25;\nrender(t);</div>', 300],
+  ['k-terminal', '<div class="k-terminal" style="width:230px"><div class="k-bar"><span></span><span></span><span></span></div><div class="k-body" style="font-size:18px;padding:14px 16px">$ npm run render</div></div>', 300],
+  ['k-logo-tile', '<div class="k-logo-tile" style="width:140px;height:80px">LOGO</div>', 300]
+]});
+
+P.push({ title: '3D & light', tiles: [
+  ['k-cube', '<div class="k-scene" style="zoom:.5;padding-bottom:16px"><div class="k-cube" style="transform:rotateX(-16deg) rotateY(28deg)"><div class="k-face k-face-front">F</div><div class="k-face k-face-back">B</div><div class="k-face k-face-right">R</div><div class="k-face k-face-left">L</div><div class="k-face k-face-top">T</div><div class="k-face k-face-bottom">D</div></div></div>', 300],
+  ['k-panel-3d', '<div class="k-scene"><div class="k-panel-3d" style="width:200px;padding:22px;transform:rotateY(-18deg) rotateX(8deg);font-size:26px;font-weight:600">panel 3d</div></div>', 300],
+  ['k-floor', '<div class="rel" style="width:100%;height:150px;border-radius:16px;background:#101018;overflow:hidden"><div class="k-floor"></div></div>', 420],
+  ['k-glow-ring', '<div class="k-glow-ring" style="width:130px;height:130px;border-width:8px"></div>', 300],
+  ['k-spotlight', '<div class="rel" style="width:100%;height:150px;border-radius:16px;background:#101018;overflow:hidden"><div class="k-spotlight"></div></div>', 420],
+  ['k-window', '<div class="k-window" style="width:260px"><div class="k-bar"><i></i><i></i><i></i></div><div class="k-body" style="padding:16px;font-size:20px">app window</div></div>', 300],
+  ['k-sheen', '<div class="rel" style="width:200px;height:110px;border-radius:16px;background:#1a1a24;overflow:hidden"><div class="k-sheen"></div></div>', 300],
+  ['k-blob + k-grad-anim', '<div class="k-blob k-grad-anim" style="width:140px;height:140px"></div>', 300]
+]});
+
+// ---------- build ----------
+const stage = document.getElementById('stage');
+stage.style.height = (P.length * 1350) + 'px';
+P.forEach((p, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'panel';
+  const num = String(i + 1).padStart(2, '0');
+  sec.innerHTML = `<div class="pnum">${num} / ${String(P.length).padStart(2, '0')}</div><div class="ptitle">${p.title}</div>`;
+  if (p.raw) {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = p.raw;
+    sec.appendChild(wrap);
+  } else {
+    const g = document.createElement('div');
+    g.className = 'grid';
+    for (const [label, html, w] of p.tiles) {
+      const t = document.createElement('div');
+      t.className = 'tile';
+      t.style.width = w + 'px';
+      t.innerHTML = `<div class="sample">${html}</div><div class="tlabel">${label}</div>`;
+      g.appendChild(t);
+    }
+    sec.appendChild(g);
+  }
+  stage.appendChild(sec);
+});
+
+// device screens
+const screenHtml = (title) => `<div style="padding:34px 30px;font-family:var(--font-display)">
+  <div style="font-size:13px;letter-spacing:.3em;color:#8b8b96;text-transform:uppercase">your topic</div>
+  <div style="font-size:${title};font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-top:10px">Launch<br>day</div></div>`;
+const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+set('sh-phone', screenHtml('42px'));
+set('sh-tablet', screenHtml('52px'));
+set('sh-watch', '<div style="padding:26px;font-size:30px;font-weight:800;line-height:1.05">09:41</div>');
+set('sh-laptop', `<div style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(140deg,#1b1140,#0b0b0f)"><div style="font-size:54px;font-weight:800;letter-spacing:-.03em">Your product here</div></div>`);
+set('sh-monitor', `<div style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(140deg,#00b3ff22,#0b0b0f)"><div style="font-size:56px;font-weight:800;letter-spacing:-.03em">Screenshot / video</div></div>`);
+set('sh-browser', `<div style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(140deg,#7c5cff22,#0b0b0f)"><div style="font-size:48px;font-weight:800">yourbrand.com</div></div>`);
+
+// wires panel
+const wires = new WireLayer({ stage: '#wirebox' });
+wires.svg.style.width = '100%';
+wires.link('#wa', '#wb', { style: 'elbow', arrow: true, dots: true, gap: 6 });
+wires.link('#wb', '#wc', { style: 'curve', bend: .18, arrow: true, gap: 6 });
+wires.link('#wa', '#wd', { style: 'straight', dash: '12 12' });
+wires.update(0);
+
+window.__seek = function () {};
+window.__ready = Promise.resolve(true);
+</script>
+</body>
+</html>

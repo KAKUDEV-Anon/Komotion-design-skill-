@@ -1,0 +1,27 @@
+/* Kaku Type3D — layered 3D text, safe by construction.
+ *
+ * Structure created by type3d.js:
+ *   .k-t3d-wrap  (perspective — put the ENTRANCE animation here: x/y/scale/opacity)
+ *     .k-t3d     (preserve-3d — the hover/tilt lives here, driven by Type3D.attach)
+ *       .k-t3d-face.k-t3d-front   (the readable face)
+ *       .k-t3d-face.k-t3d-side    (N copies, each 1 px deeper — the extrusion)
+ *
+ * Because the depth is real layers on the Z axis (not a text-shadow hack), the type stays
+ * sharp at any size and tilts correctly in 3D.
+ */
+.k-t3d-wrap { display: inline-block; perspective: 700px; }
+.k-t3d { position: relative; display: inline-block; transform-style: preserve-3d; will-change: transform; }
+.k-t3d-face {
+  display: block; white-space: nowrap; font-family: var(--font-display);
+  font-weight: 800; letter-spacing: -0.04em; line-height: .95; -webkit-font-smoothing: antialiased;
+}
+.k-t3d-front { position: relative; z-index: 3; }
+.k-t3d-side { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
+
+/* looks (the colours are set inline by type3d.js from the LOOKS table) */
+.k-t3d-outline .k-t3d-front { -webkit-text-stroke: 3px var(--accent); }
+.k-t3d-glow .k-t3d-front { text-shadow: 0 0 40px var(--accent), 0 0 90px rgba(124, 92, 255, .45); }
+.k-t3d-glass .k-t3d-front { backdrop-filter: blur(6px); }
+.k-t3d-neon .k-t3d-front { text-shadow: 0 0 24px var(--accent), 0 0 70px var(--accent); }
+.k-t3d-chrome .k-t3d-front { background: linear-gradient(180deg, #ffffff, #9aa3c0 60%, #ffffff);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }

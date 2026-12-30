@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+package-lock.json
+
+# renders and QA output (root only — assets/ is committed)
+/*.mp4
+/*.mov
+/*.webm
+/qa/
+/stills/
+/frames/
+
+# fetched audio (run scripts/sfx_fetch.py instead)
+/sfx/*.mp3
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local working copies of the kit when you build a reel inside this repo (root only)
+/engine.js
+/kit.css
+/anim.css
+/anim.js
+/moves.css
+/moves.js
+/type3d.css
+/type3d.js
+/devices.css
+/devices.js
+/wires.js
+/captions.js
+/reactivity.js
+/keywords.json
+/composition.html
+/voice.json
+/voice.mp3
+/captions.json
+/plan.json
+/timeline.json
+/sfx.json
+/*.png
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

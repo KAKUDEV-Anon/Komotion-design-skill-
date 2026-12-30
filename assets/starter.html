@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · starter composition</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --fg: #f2f2f4;
+    --muted: #8b8b96;
+    --accent: #7c5cff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+
+  /* The stage is exactly the video frame. Nothing may scroll or clip outside it. */
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 0%, #16161d 0%, var(--bg) 60%);
+    color: var(--fg);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 90px 90px;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(90% 60% at 50% 50%, transparent 40%, rgba(0,0,0,.55) 100%);
+  }
+
+  /* Always-on frame furniture: keeps frame 0 designed instead of black. */
+  .chip {
+    position: absolute;
+    top: 200px;
+    left: 90px;
+    font-size: 26px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 0 90px;
+  }
+  .word {
+    display: flex;
+    font-size: 172px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: .9;
+  }
+  .word span { display: inline-block; }
+  .bar {
+    width: 420px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    transform-origin: 50% 50%;
+  }
+  .sub {
+    font-size: 40px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .endcard {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+  }
+  .endcard .mark { width: 132px; height: 132px; border-radius: 34px; background: var(--accent); }
+  .endcard .name { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; }
+  .endcard .tag { font-size: 28px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+  <!-- data-* here is the composition contract the renderer reads. Keep all four. -->
+  <div id="stage" data-composition-id="starter" data-width="1080" data-height="1920" data-fps="30" data-duration="6">
+
+    <div class="grid" id="grid"></div>
+    <div class="vignette"></div>
+    <div class="chip" id="chip">kaku-motion-design</div>
+
+    <div class="center" id="scene1">
+      <div class="word" id="word">
+        <span>M</span><span>O</span><span>T</span><span>I</span><span>O</span><span>N</span>
+      </div>
+      <div class="bar" id="bar"></div>
+      <div class="sub" id="sub">designed in code</div>
+    </div>
+
+    <div class="endcard" id="scene2">
+      <div class="mark" id="mark"></div>
+      <div class="name" id="name">kaku-motion-design</div>
+      <div class="tag" id="tag">reel · 9:16 · 30 fps</div>
+    </div>
+
+  </div>
+
+  <script src="./engine.js"></script>
+  <script>
+    // 6-second 9:16 starter. Every visual value is a pure function of t.
+    const tl = new Timeline({ duration: 6 });
+
+    // 1 — the grid, the corner chip and the word at rest are on from frame 0,
+    // so the opening frame is already designed. No fade-in for scene 1.
+
+    // 2 — kinetic word: letters rise into place, 45 ms stagger
+    [...document.querySelectorAll('#word span')].forEach((el, i) => {
+      tl.fromTo(el,
+        { y: 190, rotate: 6 },
+        { y: 0, rotate: 0 },
+        { start: 0.25 + i * 0.045, dur: 0.85, ease: 'outExpo' });
+    });
+
+    // 3 — accent bar wipes in from the centre
+    tl.fromTo('#bar', { scaleX: 0 }, { scaleX: 1 }, { start: 0.95, dur: 0.55, ease: 'outQuart' });
+
+    // 4 — subtitle
+    tl.fromTo('#sub', { opacity: 0, y: 26 }, { opacity: 1, y: 0 }, { start: 1.2, dur: 0.5, ease: 'outCubic' });
+
+    // 5 — scene 1 exits up, fast
+    tl.fromTo('#scene1', { y: 0, opacity: 1 }, { y: -140, opacity: 0 }, { start: 3.05, dur: 0.45, ease: 'inCubic' });
+
+    // 6 — end card, holds to the last frame
+    tl.fromTo('#scene2', { opacity: 0 }, { opacity: 1 }, { start: 3.35, dur: 0.2 });
+    tl.fromTo('#mark', { scale: 0.4, rotate: -25, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1 },
+      { start: 3.4, dur: 0.7, ease: 'outBack' });
+    tl.fromTo('#name', { y: 40, opacity: 0 }, { y: 0, opacity: 1 }, { start: 3.6, dur: 0.6, ease: 'outCubic' });
+    tl.fromTo('#tag', { opacity: 0 }, { opacity: 1 }, { start: 3.9, dur: 0.5, ease: 'outCubic' });
+
+    // Initial state + readiness. The renderer waits for window.__ready before frame 0.
+    tl.seek(0);
+    window.__ready = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      tl.seek(0);
+      return true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1945 @@
+{
+ "version": 1,
+ "count": 1289,
+ "actions": {
+  "terminal-install": {
+   "visual": "terminal window, command typing on, progress bar filling",
+   "build": "k-terminal + k-loader-bar, type-on the command"
+  },
+  "open-editor": {
+   "visual": "code editor window opens, file tree slides in",
+   "build": "k-window + k-code, zoom in on the editor"
+  },
+  "create-file": {
+   "visual": "a new file appears in the tree, its name types on",
+   "build": "file icon + name, pop-in, k-code block"
+  },
+  "file-send": {
+   "visual": "a file card flies to a destination, a progress ring fills, delivery tick",
+   "build": "file card + k-ball trail + k-loader-ring, arrival tick"
+  },
+  "download": {
+   "visual": "progress bar fills, arrow drops into a folder",
+   "build": "k-loader-bar-3 + arrow + folder, then tick"
+  },
+  "list-points": {
+   "visual": "screen clears to the essentials, points appear one by one as they are said",
+   "build": "k-timeline / numbered k-badge rows, 30 ms stagger per point"
+  },
+  "chart-growth": {
+   "visual": "animated bar/line chart climbing, numbers counting up",
+   "build": "k-bars / k-donut / SVG line, counter in k-number"
+  },
+  "chart-compare": {
+   "visual": "two bars side by side, the winner highlighted",
+   "build": "k-bars (2) + labels, winner glows"
+  },
+  "counter": {
+   "visual": "a big number rolling up, unit landing a beat later",
+   "build": "k-number with keyframed value, tabular-nums"
+  },
+  "timeline": {
+   "visual": "a timeline line draws on, year chips pop in order",
+   "build": "k-line + k-pill chips, 60 ms stagger"
+  },
+  "map": {
+   "visual": "a pin drops on the map, a route line draws between pins",
+   "build": "SVG map outline + k-pin + k-line draw"
+  },
+  "code": {
+   "visual": "code types on, syntax colours, the line highlights",
+   "build": "k-code block, type-on, cursor blink"
+  },
+  "api": {
+   "visual": "a request flies to a server and a response comes back",
+   "build": "request chip -> server box -> response chip, k-wire arrows"
+  },
+  "warning": {
+   "visual": "a red flash, the frame shakes 2 px, a warning chip slams in",
+   "build": "k-pill accent + k-anim-shake + blur impact"
+  },
+  "success": {
+   "visual": "a check draws on, the frame flashes green, a burst of particles",
+   "build": "k-check draw + k-glow + k-anim-pop"
+  },
+  "idea": {
+   "visual": "a lightbulb pops, a thought bubble, sparkles",
+   "build": "k-badge + k-anim-pop, sparkle dots"
+  },
+  "question": {
+   "visual": "a question mark bounces in, the frame tilts, pause on the question",
+   "build": "k-quote-mark + k-anim-wobble, snap zoom"
+  },
+  "money": {
+   "visual": "coins drop, a price tag swings in, a wallet counter rolls",
+   "build": "k-tag / k-coin + counter"
+  },
+  "time": {
+   "visual": "a clock hand spins, a timer counts down",
+   "build": "k-clock / k-loader-clock + k-number"
+  },
+  "process": {
+   "visual": "a step pipeline lights up one stage at a time",
+   "build": "k-steps + k-wire arrows, stage chips"
+  },
+  "before-after": {
+   "visual": "a split screen wipes between before and after",
+   "build": "split mask wipe + labels"
+  },
+  "ai": {
+   "visual": "a neural network lights up, tokens stream into a model",
+   "build": "k-dots grid + streaming chips"
+  },
+  "security": {
+   "visual": "a lock closes, a shield pulses, the password mask types on",
+   "build": "k-badge lock + shield glow"
+  },
+  "network": {
+   "visual": "packets travel along a wire, a globe spins",
+   "build": "k-wire + k-ball trail + k-orb"
+  },
+  "device": {
+   "visual": "the device mockup pops up, its screen fills with the topic",
+   "build": "k-device-phone/tablet/laptop + Devices.html()"
+  },
+  "app-ui": {
+   "visual": "the UI element pops in and is pressed",
+   "build": "k-button / k-toggle / k-slider + press"
+  },
+  "social": {
+   "visual": "the post card pops, the counter rolls, the share flies",
+   "build": "k-card + counter + k-anim-pop"
+  },
+  "start": {
+   "visual": "a play button pulses, the countdown begins",
+   "build": "k-play + k-anim-pulse"
+  },
+  "end": {
+   "visual": "the end card assembles, the logo lands, a follow button pulses",
+   "build": "k-grad-border + logo + CTA button"
+  },
+  "build": {
+   "visual": "blocks assemble into the finished thing",
+   "build": "k-card parts + k-wire, assemble motion"
+  },
+  "fix": {
+   "visual": "the broken part turns red then flips to green",
+   "build": "red -> green flip, k-check"
+  },
+  "test": {
+   "visual": "a checklist ticks through, tests pass green",
+   "build": "k-check rows + counter"
+  },
+  "deploy": {
+   "visual": "a rocket leaves the pad, the site goes live on a screen",
+   "build": "k-rocket -> k-window with a live page"
+  },
+  "docs": {
+   "visual": "a document page opens, lines of text type on",
+   "build": "k-window + type-on text lines"
+  },
+  "learn": {
+   "visual": "a book opens, notes highlight, a progress ring fills",
+   "build": "k-quote-mark + highlight + ring"
+  },
+  "search": {
+   "visual": "a search bar types the query, results drop in",
+   "build": "k-pill search field + result rows"
+  },
+  "chat": {
+   "visual": "chat bubbles type on, a reply arrives",
+   "build": "k-bubble left/right + typing dots"
+  },
+  "growth-hack": {
+   "visual": "a bold claim slams in with an impact flash",
+   "build": "k-h1 + k-glow + blur impact"
+  },
+  "emotion": {
+   "visual": "a face-scale reaction: the element pops, the frame shakes",
+   "build": "k-anim-pop / k-anim-shake on the subject"
+  },
+  "size": {
+   "visual": "the element scales up or down on the word",
+   "build": "scale keyframes on the subject"
+  },
+  "direction": {
+   "visual": "the subject slides the way the word says",
+   "build": "x/y keyframes with the matching ease"
+  },
+  "quantity": {
+   "visual": "a grid of dots fills in proportion",
+   "build": "k-dots grid + fill"
+  },
+  "move": {
+   "visual": "the object travels across the frame, camera follows",
+   "build": "keyframes x/y + camera push"
+  },
+  "speak": {
+   "visual": "a quote block appears, the speaker name types on",
+   "build": "k-quote + caption"
+  },
+  "compare": {
+   "visual": "a versus card splits, two options face off",
+   "build": "two cards + VS badge"
+  },
+  "scale-up": {
+   "visual": "the number multiplies, the frame zooms out to show the scale",
+   "build": "counter + pull-out"
+  },
+  "clock": {
+   "visual": "a timer starts and counts down, the clock spins",
+   "build": "k-clock + k-number"
+  },
+  "space": {
+   "visual": "a starfield drifts, a planet rotates",
+   "build": "k-dots + k-orb + drift"
+  },
+  "nature": {
+   "visual": "leaves drift, water ripples, the sky shifts",
+   "build": "k-blob + drift, soft gradient"
+  },
+  "food": {
+   "visual": "the item pops in, steam rises, a price tag lands",
+   "build": "k-badge + k-tag"
+  },
+  "sport": {
+   "visual": "the ball bounces, the score counter rolls",
+   "build": "k-ball + counter"
+  },
+  "health": {
+   "visual": "a heart pulses, a progress ring fills",
+   "build": "k-glow + ring + counter"
+  },
+  "money-flow": {
+   "visual": "coins travel from one wallet to another",
+   "build": "k-coin trail + two boxes"
+  },
+  "tip": {
+   "visual": "a sticky note slaps on, the tip text types on",
+   "build": "k-sticker + type-on"
+  },
+  "number-word": {
+   "visual": "the word becomes a digit, the digit becomes a number",
+   "build": "k-number keyframes"
+  },
+  "progress": {
+   "visual": "a progress ring fills to the value, the label lands a beat later",
+   "build": "k-progress-ring + k-number"
+  },
+  "settings": {
+   "visual": "a settings panel opens, the toggles flip on",
+   "build": "k-window + k-toggle + k-slider"
+  },
+  "notify": {
+   "visual": "a notification slides in from the top, the badge bounces",
+   "build": "k-toast + k-notif-dot"
+  },
+  "copy": {
+   "visual": "the text is selected, the copy chip appears, a tick confirms",
+   "build": "k-select + k-pill + k-check"
+  },
+  "delete": {
+   "visual": "the item turns red and is swept off screen",
+   "build": "k-anim-shake + exit with blur"
+  },
+  "save": {
+   "visual": "a save icon stamps down, a tick lands",
+   "build": "k-badge + k-check"
+  },
+  "open": {
+   "visual": "the item unfolds or the door swings open",
+   "build": "scale + rotateX open, contents reveal"
+  },
+  "close": {
+   "visual": "the item folds shut, the frame dims",
+   "build": "scale + rotateX close"
+  },
+  "connect": {
+   "visual": "a wire draws between the two boxes and locks in",
+   "build": "wires.js link with arrow + dots"
+  },
+  "disconnect": {
+   "visual": "the wire snaps and fades, the boxes drift apart",
+   "build": "wire fade + x/y drift"
+  },
+  "fast": {
+   "visual": "speed lines, motion blur, the camera snaps forward",
+   "build": "blur 2-6 px + snap zoom"
+  },
+  "slow": {
+   "visual": "the motion eases into slow motion, the frame holds",
+   "build": "longer ease + subtle drift"
+  },
+  "compare-price": {
+   "visual": "two price tags swing in, the cheaper one glows",
+   "build": "k-tag x2 + k-glow-accent"
+  },
+  "file-type": {
+   "visual": "the file icon flips to its type, the extension lands",
+   "build": "k-badge + extension chip"
+  },
+  "ui-state": {
+   "visual": "the state chip flips: loading -> done, off -> on",
+   "build": "k-pill state swap + tick"
+  },
+  "user": {
+   "visual": "an avatar pops in with the name typing on",
+   "build": "k-avatar-stack + name"
+  },
+  "company": {
+   "visual": "a logo tile lands, the name types on",
+   "build": "k-logo-tile + wordmark"
+  }
+ },
+ "rules": [
+  {
+   "a": "terminal-install",
+   "k": [
+    "install",
+    "installing",
+    "installation",
+    "setup",
+    "set up",
+    "npm install",
+    "pip install",
+    "apt install",
+    "brew install",
+    "git clone",
+    "package manager",
+    "dependencies",
+    "requirements",
+    "install it",
+    "install the",
+    "installing now",
+    "terminal",
+    "command line",
+    "shell",
+    "cli",
+    "run the command",
+    "execute",
+    "console",
+    "bash",
+    "zsh",
+    "powershell",
+    "cmd",
+    "downloading packages",
+    "node modules",
+    "venv",
+    "virtual environment",
+    "installing dependencies",
+    "install the package",
+    "run install"
+   ]
+  },
+  {
+   "a": "open-editor",
+   "k": [
+    "open the editor",
+    "code editor",
+    "vs code",
+    "vscode",
+    "ide",
+    "open the file",
+    "open code",
+    "open the project",
+    "open folder",
+    "workspace",
+    "file explorer",
+    "tab bar",
+    "editor opens",
+    "code window",
+    "open a new tab",
+    "open your editor",
+    "open in vs code"
+   ]
+  },
+  {
+   "a": "create-file",
+   "k": [
+    "create file",
+    "new file",
+    "add file",
+    "make a new file",
+    "write the file",
+    "save the file",
+    "file created",
+    "index.html",
+    "main.py",
+    "app.js",
+    "config file",
+    ".env",
+    "readme",
+    "style.css",
+    "package.json",
+    "script.js",
+    "new folder",
+    "create folder",
+    "mkdir"
+   ]
+  },
+  {
+   "a": "file-send",
+   "k": [
+    "send file",
+    "send it",
+    "share",
+    "transfer",
+    "upload",
+    "uploading",
+    "export",
+    "exporting",
+    "deliver",
+    "attach",
+    "drop file",
+    "dropbox",
+    "google drive",
+    "email the file",
+    "send over",
+    "hand off",
+    "push file",
+    "file transfer",
+    "share the link",
+    "send the link"
+   ]
+  },
+  {
+   "a": "download",
+   "k": [
+    "download",
+    "downloading",
+    "fetch",
+    "fetching",
+    "pull",
+    "pulling",
+    "grab",
+    "get the file",
+    "mirror",
+    "clone",
+    "retrieve",
+    "download the",
+    "download it",
+    "downloading now",
+    "get it",
+    "grab it",
+    "download it now",
+    "grab the file"
+   ]
+  },
+  {
+   "a": "list-points",
+   "k": [
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "next",
+    "then",
+    "also",
+    "plus",
+    "step one",
+    "step two",
+    "step three",
+    "point one",
+    "point two",
+    "point three",
+    "things",
+    "ways",
+    "reasons",
+    "tips",
+    "benefits",
+    "features",
+    "steps",
+    "rules",
+    "ideas",
+    "and finally",
+    "lastly"
+   ]
+  },
+  {
+   "a": "chart-growth",
+   "k": [
+    "net worth",
+    "growth",
+    "grew",
+    "grow",
+    "revenue",
+    "profit",
+    "sales",
+    "income",
+    "earnings",
+    "worth",
+    "valuation",
+    "market cap",
+    "increase",
+    "rose",
+    "rise",
+    "climbed",
+    "doubled",
+    "tripled",
+    "surged",
+    "up by",
+    "percentage",
+    "percent",
+    "growing",
+    "higher each year",
+    "year over year",
+    "went up",
+    "went down",
+    "growth rate"
+   ]
+  },
+  {
+   "a": "chart-compare",
+   "k": [
+    "compared to",
+    "vs",
+    "versus",
+    "compared",
+    "difference",
+    "better than",
+    "worse than",
+    "more than",
+    "less than",
+    "higher than",
+    "lower than",
+    "bigger than",
+    "smaller than",
+    "cheaper",
+    "more expensive",
+    "instead of"
+   ]
+  },
+  {
+   "a": "counter",
+   "k": [
+    "number",
+    "count",
+    "total",
+    "amount",
+    "sum",
+    "how many",
+    "how much",
+    "quantity",
+    "units",
+    "users",
+    "downloads",
+    "views",
+    "subscribers",
+    "followers",
+    "likes",
+    "shares",
+    "comments",
+    "dollars",
+    "rupees",
+    "people",
+    "times",
+    "number of",
+    "total number"
+   ]
+  },
+  {
+   "a": "timeline",
+   "k": [
+    "timeline",
+    "history",
+    "in 2019",
+    "in 2020",
+    "in 2021",
+    "in 2022",
+    "in 2023",
+    "in 2024",
+    "in 2025",
+    "years ago",
+    "back then",
+    "since",
+    "until",
+    "later",
+    "eventually",
+    "decade",
+    "century",
+    "era",
+    "long ago",
+    "back in",
+    "in the beginning",
+    "in the end"
+   ]
+  },
+  {
+   "a": "map",
+   "k": [
+    "location",
+    "city",
+    "country",
+    "india",
+    "usa",
+    "global",
+    "worldwide",
+    "map",
+    "region",
+    "travel",
+    "route",
+    "path",
+    "distance",
+    "near",
+    "far",
+    "north",
+    "south",
+    "east",
+    "west",
+    "area",
+    "state",
+    "capital",
+    "border",
+    "all over the world",
+    "across the globe"
+   ]
+  },
+  {
+   "a": "code",
+   "k": [
+    "code",
+    "coding",
+    "function",
+    "class",
+    "variable",
+    "loop",
+    "if else",
+    "return",
+    "import",
+    "export",
+    "syntax",
+    "algorithm",
+    "script",
+    "snippet",
+    "refactor",
+    "debug",
+    "bug",
+    "error",
+    "exception",
+    "stack trace",
+    "compile",
+    "build",
+    "type",
+    "string",
+    "boolean",
+    "array",
+    "object",
+    "callback",
+    "async",
+    "await",
+    "promise",
+    "write code",
+    "code snippet"
+   ]
+  },
+  {
+   "a": "api",
+   "k": [
+    "api",
+    "endpoint",
+    "request",
+    "response",
+    "json",
+    "http",
+    "get request",
+    "post request",
+    "server",
+    "client",
+    "backend",
+    "frontend",
+    "database",
+    "query",
+    "sql",
+    "schema",
+    "table",
+    "row",
+    "column",
+    "index",
+    "rest",
+    "graphql",
+    "payload",
+    "status code",
+    "call the api",
+    "hit the endpoint"
+   ]
+  },
+  {
+   "a": "warning",
+   "k": [
+    "warning",
+    "careful",
+    "danger",
+    "risk",
+    "be careful",
+    "don't",
+    "never",
+    "avoid",
+    "mistake",
+    "error",
+    "wrong",
+    "problem",
+    "issue",
+    "fail",
+    "failure",
+    "crash",
+    "broke",
+    "broken",
+    "stop",
+    "watch out",
+    "warning sign",
+    "beware"
+   ]
+  },
+  {
+   "a": "success",
+   "k": [
+    "success",
+    "done",
+    "finished",
+    "complete",
+    "completed",
+    "works",
+    "working",
+    "solved",
+    "fixed",
+    "ready",
+    "launched",
+    "shipped",
+    "deployed",
+    "live",
+    "published",
+    "achieved",
+    "win",
+    "won",
+    "victory",
+    "yes",
+    "nailed it",
+    "boom",
+    "sorted",
+    "it works",
+    "that's it"
+   ]
+  },
+  {
+   "a": "idea",
+   "k": [
+    "idea",
+    "think",
+    "imagine",
+    "concept",
+    "brainstorm",
+    "thought",
+    "creativity",
+    "inspiration",
+    "vision",
+    "insight",
+    "plan",
+    "strategy",
+    "approach",
+    "method",
+    "way",
+    "trick",
+    "hack",
+    "secret",
+    "tip",
+    "realization",
+    "here is the idea",
+    "good idea"
+   ]
+  },
+  {
+   "a": "question",
+   "k": [
+    "why",
+    "how",
+    "what",
+    "when",
+    "where",
+    "who",
+    "which",
+    "does",
+    "is it",
+    "can you",
+    "should",
+    "would",
+    "could",
+    "huh",
+    "really",
+    "is that",
+    "what if",
+    "how does",
+    "why does",
+    "what about",
+    "how come"
+   ]
+  },
+  {
+   "a": "money",
+   "k": [
+    "money",
+    "price",
+    "cost",
+    "cost of",
+    "pay",
+    "payment",
+    "buy",
+    "purchase",
+    "sell",
+    "sold",
+    "order",
+    "invoice",
+    "bill",
+    "salary",
+    "budget",
+    "cheap",
+    "expensive",
+    "free",
+    "dollar",
+    "rupee",
+    "euro",
+    "rupees",
+    "dollars",
+    "cash",
+    "profit",
+    "spend",
+    "how much does it cost",
+    "the price"
+   ]
+  },
+  {
+   "a": "time",
+   "k": [
+    "seconds",
+    "minutes",
+    "hours",
+    "days",
+    "weeks",
+    "months",
+    "years",
+    "today",
+    "tomorrow",
+    "yesterday",
+    "morning",
+    "night",
+    "now",
+    "soon",
+    "later",
+    "fast",
+    "quick",
+    "slow",
+    "speed",
+    "immediately",
+    "right now",
+    "in a second",
+    "in a minute",
+    "right away"
+   ]
+  },
+  {
+   "a": "process",
+   "k": [
+    "process",
+    "step by step",
+    "workflow",
+    "pipeline",
+    "flow",
+    "procedure",
+    "stages",
+    "phase",
+    "stage",
+    "cycle",
+    "loop",
+    "sequence",
+    "order",
+    "then",
+    "after that",
+    "next up",
+    "finally",
+    "the process"
+   ]
+  },
+  {
+   "a": "before-after",
+   "k": [
+    "before",
+    "after",
+    "old",
+    "new",
+    "previous",
+    "next",
+    "upgrade",
+    "downgrade",
+    "switch",
+    "migrate",
+    "replace",
+    "convert",
+    "from this",
+    "to this",
+    "earlier",
+    "now it",
+    "before that",
+    "after that"
+   ]
+  },
+  {
+   "a": "ai",
+   "k": [
+    "ai",
+    "artificial intelligence",
+    "machine learning",
+    "ml",
+    "model",
+    "training",
+    "dataset",
+    "neural network",
+    "gpt",
+    "llm",
+    "prompt",
+    "token",
+    "embedding",
+    "inference",
+    "agent",
+    "neural",
+    "weights",
+    "fine tune",
+    "context window",
+    "use ai",
+    "with ai"
+   ]
+  },
+  {
+   "a": "security",
+   "k": [
+    "security",
+    "password",
+    "login",
+    "sign in",
+    "auth",
+    "token",
+    "key",
+    "encrypt",
+    "decrypt",
+    "hack",
+    "hacker",
+    "protect",
+    "safe",
+    "secure",
+    "privacy",
+    "firewall",
+    "virus",
+    "breach",
+    "two factor",
+    "otp",
+    "keep it safe",
+    "secure it"
+   ]
+  },
+  {
+   "a": "network",
+   "k": [
+    "internet",
+    "wifi",
+    "network",
+    "server",
+    "cloud",
+    "host",
+    "domain",
+    "dns",
+    "ip",
+    "port",
+    "connection",
+    "online",
+    "offline",
+    "ping",
+    "latency",
+    "bandwidth",
+    "request",
+    "hosting",
+    "cdn",
+    "proxy",
+    "on the internet",
+    "over the network"
+   ]
+  },
+  {
+   "a": "device",
+   "k": [
+    "phone",
+    "mobile",
+    "laptop",
+    "desktop",
+    "tablet",
+    "watch",
+    "screen",
+    "monitor",
+    "camera",
+    "keyboard",
+    "mouse",
+    "hardware",
+    "device",
+    "gadget",
+    "smartphone",
+    "iphone",
+    "android",
+    "mac",
+    "windows",
+    "on your phone",
+    "on the laptop"
+   ]
+  },
+  {
+   "a": "app-ui",
+   "k": [
+    "app",
+    "interface",
+    "ui",
+    "ux",
+    "button",
+    "menu",
+    "click",
+    "tap",
+    "swipe",
+    "scroll",
+    "hover",
+    "modal",
+    "popup",
+    "notification",
+    "alert",
+    "toast",
+    "form",
+    "input",
+    "dropdown",
+    "checkbox",
+    "slider",
+    "tab",
+    "card",
+    "the interface",
+    "the app"
+   ]
+  },
+  {
+   "a": "social",
+   "k": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "twitter",
+    "linkedin",
+    "facebook",
+    "reels",
+    "shorts",
+    "post",
+    "story",
+    "follow",
+    "subscribe",
+    "like",
+    "share",
+    "comment",
+    "viral",
+    "trending",
+    "algorithm",
+    "reach",
+    "views",
+    "engagement",
+    "hashtag",
+    "on social media",
+    "post it"
+   ]
+  },
+  {
+   "a": "start",
+   "k": [
+    "start",
+    "begin",
+    "first step",
+    "let's",
+    "let us",
+    "get started",
+    "kick off",
+    "init",
+    "initialize",
+    "boot",
+    "launch",
+    "here we go",
+    "ready",
+    "set",
+    "go",
+    "starting now",
+    "let's start",
+    "first things first"
+   ]
+  },
+  {
+   "a": "end",
+   "k": [
+    "end",
+    "finally",
+    "last",
+    "conclusion",
+    "summary",
+    "recap",
+    "wrap up",
+    "finish",
+    "out",
+    "goodbye",
+    "thanks",
+    "subscribe",
+    "follow",
+    "that's it",
+    "that's all",
+    "in short",
+    "that's the end"
+   ]
+  },
+  {
+   "a": "build",
+   "k": [
+    "build",
+    "building",
+    "create",
+    "creating",
+    "make",
+    "making",
+    "construct",
+    "assemble",
+    "generate",
+    "producing",
+    "produce",
+    "design",
+    "designing",
+    "develop",
+    "developing",
+    "write",
+    "writing",
+    "build it",
+    "let's build"
+   ]
+  },
+  {
+   "a": "fix",
+   "k": [
+    "fix",
+    "fixing",
+    "repair",
+    "patch",
+    "resolve",
+    "solution",
+    "solve",
+    "debug",
+    "correct",
+    "update",
+    "upgrade",
+    "improve",
+    "optimize",
+    "refactor",
+    "clean",
+    "hotfix",
+    "workaround",
+    "let's fix",
+    "fix it"
+   ]
+  },
+  {
+   "a": "test",
+   "k": [
+    "test",
+    "testing",
+    "check",
+    "verify",
+    "validate",
+    "assert",
+    "try",
+    "run tests",
+    "unit test",
+    "coverage",
+    "pass",
+    "fail",
+    "results",
+    "expected",
+    "actual",
+    "let's test",
+    "run the test"
+   ]
+  },
+  {
+   "a": "deploy",
+   "k": [
+    "deploy",
+    "deployment",
+    "release",
+    "ship",
+    "publish",
+    "push",
+    "production",
+    "live",
+    "staging",
+    "host",
+    "hosting",
+    "vercel",
+    "netlify",
+    "aws",
+    "docker",
+    "kubernetes",
+    "ci cd",
+    "pipeline",
+    "go live",
+    "push it live"
+   ]
+  },
+  {
+   "a": "docs",
+   "k": [
+    "document",
+    "documentation",
+    "docs",
+    "readme",
+    "guide",
+    "manual",
+    "tutorial",
+    "notes",
+    "reference",
+    "spec",
+    "specification",
+    "write docs",
+    "how to",
+    "the docs",
+    "read the docs"
+   ]
+  },
+  {
+   "a": "learn",
+   "k": [
+    "learn",
+    "learning",
+    "study",
+    "understand",
+    "remember",
+    "forget",
+    "teach",
+    "teaching",
+    "practice",
+    "exercise",
+    "lesson",
+    "course",
+    "class",
+    "chapter",
+    "exam",
+    "revise",
+    "learn how",
+    "learn it"
+   ]
+  },
+  {
+   "a": "search",
+   "k": [
+    "search",
+    "find",
+    "look for",
+    "lookup",
+    "google",
+    "query",
+    "results",
+    "filter",
+    "sort",
+    "browse",
+    "explore",
+    "discover",
+    "search for",
+    "look it up"
+   ]
+  },
+  {
+   "a": "chat",
+   "k": [
+    "chat",
+    "message",
+    "reply",
+    "respond",
+    "ask ai",
+    "chatgpt",
+    "claude",
+    "gemini",
+    "copilot",
+    "assistant",
+    "chatbot",
+    "conversation",
+    "text me",
+    "dm",
+    "send a message"
+   ]
+  },
+  {
+   "a": "growth-hack",
+   "k": [
+    "hack",
+    "trick",
+    "secret",
+    "nobody",
+    "everyone",
+    "most people",
+    "best",
+    "top",
+    "fastest",
+    "easiest",
+    "simplest",
+    "ultimate",
+    "complete",
+    "guide",
+    "tutorial",
+    "the truth",
+    "nobody tells you",
+    "here's the trick",
+    "the secret"
+   ]
+  },
+  {
+   "a": "emotion",
+   "k": [
+    "love",
+    "hate",
+    "amazing",
+    "awesome",
+    "incredible",
+    "terrible",
+    "awful",
+    "crazy",
+    "insane",
+    "wow",
+    "unbelievable",
+    "shocking",
+    "surprising",
+    "happy",
+    "sad",
+    "angry",
+    "scared",
+    "excited",
+    "boring",
+    "that's wild",
+    "no way"
+   ]
+  },
+  {
+   "a": "size",
+   "k": [
+    "big",
+    "small",
+    "huge",
+    "tiny",
+    "giant",
+    "massive",
+    "little",
+    "heavy",
+    "light",
+    "tall",
+    "short",
+    "wide",
+    "narrow",
+    "long",
+    "this big",
+    "this small"
+   ]
+  },
+  {
+   "a": "direction",
+   "k": [
+    "up",
+    "down",
+    "left",
+    "right",
+    "forward",
+    "back",
+    "inside",
+    "outside",
+    "above",
+    "below",
+    "between",
+    "around",
+    "through",
+    "across",
+    "along",
+    "behind",
+    "in front",
+    "go up",
+    "go down"
+   ]
+  },
+  {
+   "a": "quantity",
+   "k": [
+    "all",
+    "every",
+    "each",
+    "some",
+    "many",
+    "few",
+    "most",
+    "none",
+    "both",
+    "either",
+    "neither",
+    "several",
+    "dozens",
+    "hundreds",
+    "thousands",
+    "millions",
+    "billions",
+    "a lot",
+    "a few"
+   ]
+  },
+  {
+   "a": "move",
+   "k": [
+    "move",
+    "moving",
+    "go",
+    "going",
+    "walk",
+    "run",
+    "drive",
+    "fly",
+    "jump",
+    "travel",
+    "arrive",
+    "leave",
+    "enter",
+    "exit",
+    "come",
+    "turn",
+    "rotate",
+    "spin",
+    "swing",
+    "let's move",
+    "move it"
+   ]
+  },
+  {
+   "a": "speak",
+   "k": [
+    "say",
+    "says",
+    "said",
+    "tell",
+    "told",
+    "ask",
+    "asked",
+    "answer",
+    "explain",
+    "explained",
+    "talk",
+    "speak",
+    "mention",
+    "mentioned",
+    "call",
+    "called",
+    "name",
+    "named",
+    "he said",
+    "she said"
+   ]
+  },
+  {
+   "a": "compare",
+   "k": [
+    "vs",
+    "versus",
+    "compare",
+    "comparison",
+    "or",
+    "either",
+    "choose",
+    "pick",
+    "which one",
+    "option a",
+    "option b",
+    "which is better",
+    "compared"
+   ]
+  },
+  {
+   "a": "scale-up",
+   "k": [
+    "million",
+    "billion",
+    "thousand",
+    "times",
+    "doubled",
+    "tripled",
+    "10x",
+    "100x",
+    "scale",
+    "multiplied",
+    "10x bigger",
+    "100 times"
+   ]
+  },
+  {
+   "a": "clock",
+   "k": [
+    "timer",
+    "stopwatch",
+    "countdown",
+    "deadline",
+    "takes 5 minutes",
+    "in 30 seconds",
+    "by the end",
+    "in 5 seconds",
+    "count down"
+   ]
+  },
+  {
+   "a": "space",
+   "k": [
+    "space",
+    "planet",
+    "galaxy",
+    "stars",
+    "universe",
+    "orbit",
+    "rocket",
+    "satellite",
+    "moon",
+    "mars",
+    "earth",
+    "out in space",
+    "the universe"
+   ]
+  },
+  {
+   "a": "nature",
+   "k": [
+    "nature",
+    "tree",
+    "forest",
+    "water",
+    "ocean",
+    "sea",
+    "river",
+    "mountain",
+    "sky",
+    "cloud",
+    "rain",
+    "wind",
+    "sun",
+    "light",
+    "in nature",
+    "the outdoors"
+   ]
+  },
+  {
+   "a": "food",
+   "k": [
+    "food",
+    "eat",
+    "cook",
+    "recipe",
+    "coffee",
+    "tea",
+    "pizza",
+    "burger",
+    "cake",
+    "sweet",
+    "drink",
+    "restaurant",
+    "menu",
+    "let's eat",
+    "the recipe"
+   ]
+  },
+  {
+   "a": "sport",
+   "k": [
+    "game",
+    "play",
+    "score",
+    "win",
+    "lose",
+    "team",
+    "player",
+    "match",
+    "goal",
+    "ball",
+    "race",
+    "run",
+    "gym",
+    "workout",
+    "the game",
+    "the match"
+   ]
+  },
+  {
+   "a": "health",
+   "k": [
+    "health",
+    "heart",
+    "sleep",
+    "energy",
+    "focus",
+    "stress",
+    "medicine",
+    "doctor",
+    "exercise",
+    "diet",
+    "water",
+    "breathe",
+    "stay healthy",
+    "your health"
+   ]
+  },
+  {
+   "a": "money-flow",
+   "k": [
+    "pay",
+    "paid",
+    "paying",
+    "receive",
+    "income",
+    "expense",
+    "spend",
+    "save",
+    "invest",
+    "return",
+    "roi",
+    "margin",
+    "revenue stream",
+    "cash flow",
+    "money moves"
+   ]
+  },
+  {
+   "a": "tip",
+   "k": [
+    "tip",
+    "note",
+    "remember",
+    "keep in mind",
+    "pro tip",
+    "rule of thumb",
+    "don't forget",
+    "important",
+    "quick tip",
+    "here's a tip"
+   ]
+  },
+  {
+   "a": "number-word",
+   "k": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "hundred",
+    "thousand",
+    "million",
+    "billion",
+    "number one",
+    "number two",
+    "number three"
+   ]
+  },
+  {
+   "a": "progress",
+   "k": [
+    "progress",
+    "loading",
+    "percent done",
+    "almost there",
+    "halfway",
+    "50 percent",
+    "80 percent",
+    "99 percent",
+    "nearly done",
+    "still loading",
+    "in progress"
+   ]
+  },
+  {
+   "a": "settings",
+   "k": [
+    "settings",
+    "preferences",
+    "options",
+    "configure",
+    "toggle",
+    "enable",
+    "disable",
+    "turn on",
+    "turn off",
+    "adjust",
+    "customize",
+    "personalise",
+    "personalize"
+   ]
+  },
+  {
+   "a": "notify",
+   "k": [
+    "notification",
+    "notify",
+    "alert",
+    "ping",
+    "mention",
+    "reminder",
+    "unread",
+    "new message",
+    "you got mail",
+    "inbox",
+    "badge"
+   ]
+  },
+  {
+   "a": "copy",
+   "k": [
+    "copy",
+    "paste",
+    "duplicate",
+    "clone",
+    "select all",
+    "clipboard",
+    "cut",
+    "ctrl c",
+    "ctrl v",
+    "cmd c",
+    "cmd v",
+    "right click",
+    "menu"
+   ]
+  },
+  {
+   "a": "delete",
+   "k": [
+    "delete",
+    "remove",
+    "erase",
+    "clear",
+    "reset",
+    "wipe",
+    "destroy",
+    "drop",
+    "trash",
+    "bin",
+    "undo",
+    "cancel",
+    "revert"
+   ]
+  },
+  {
+   "a": "save",
+   "k": [
+    "save",
+    "store",
+    "backup",
+    "persist",
+    "commit",
+    "keep",
+    "export data",
+    "snapshot",
+    "version",
+    "checkpoint",
+    "autosave"
+   ]
+  },
+  {
+   "a": "open",
+   "k": [
+    "open",
+    "unlock",
+    "expand",
+    "unfold",
+    "reveal",
+    "show",
+    "display",
+    "view",
+    "load",
+    "access",
+    "enter"
+   ]
+  },
+  {
+   "a": "close",
+   "k": [
+    "close",
+    "shut",
+    "collapse",
+    "hide",
+    "minimise",
+    "minimize",
+    "exit",
+    "quit",
+    "dismiss",
+    "stop",
+    "end session"
+   ]
+  },
+  {
+   "a": "connect",
+   "k": [
+    "connect",
+    "link",
+    "link to",
+    "join",
+    "attach",
+    "bind",
+    "plug",
+    "hook up",
+    "integrate",
+    "sync",
+    "pair",
+    "wire"
+   ]
+  },
+  {
+   "a": "disconnect",
+   "k": [
+    "disconnect",
+    "unlink",
+    "detach",
+    "unplug",
+    "separate",
+    "split",
+    "break",
+    "cut off",
+    "remove link",
+    "disable"
+   ]
+  },
+  {
+   "a": "fast",
+   "k": [
+    "fast",
+    "faster",
+    "quickly",
+    "instantly",
+    "in seconds",
+    "rapid",
+    "speed up",
+    "accelerate",
+    "rocket",
+    "hyper",
+    "in a flash",
+    "lightning"
+   ]
+  },
+  {
+   "a": "slow",
+   "k": [
+    "slow",
+    "slower",
+    "slowly",
+    "take your time",
+    "careful",
+    "patient",
+    "gentle",
+    "ease",
+    "gradually",
+    "step by step"
+   ]
+  },
+  {
+   "a": "compare-price",
+   "k": [
+    "price",
+    "pricing",
+    "costs",
+    "free plan",
+    "paid plan",
+    "subscription",
+    "per month",
+    "per year",
+    "discount",
+    "offer",
+    "deal",
+    "coupon",
+    "sale"
+   ]
+  },
+  {
+   "a": "file-type",
+   "k": [
+    "file",
+    "folder",
+    "document",
+    "image",
+    "video",
+    "audio",
+    "pdf",
+    "zip",
+    "csv",
+    "xlsx",
+    "docx",
+    "mp4",
+    "png",
+    "jpg",
+    "markdown",
+    "md",
+    "txt",
+    "json",
+    "yaml",
+    "xml"
+   ]
+  },
+  {
+   "a": "ui-state",
+   "k": [
+    "loading",
+    "done",
+    "error",
+    "empty",
+    "success",
+    "failed",
+    "pending",
+    "active",
+    "inactive",
+    "enabled",
+    "disabled",
+    "online",
+    "offline",
+    "ready"
+   ]
+  },
+  {
+   "a": "user",
+   "k": [
+    "user",
+    "customer",
+    "client",
+    "person",
+    "people",
+    "team",
+    "founder",
+    "developer",
+    "designer",
+    "creator",
+    "audience",
+    "viewer",
+    "subscriber",
+    "member",
+    "admin"
+   ]
+  },
+  {
+   "a": "company",
+   "k": [
+    "company",
+    "brand",
+    "startup",
+    "business",
+    "agency",
+    "studio",
+    "enterprise",
+    "corporation",
+    "firm",
+    "organisation",
+    "organization",
+    "product"
+   ]
+  }
+ ]
+}

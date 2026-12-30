@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · wires, gradient and 3D-text demo</title>
+<link rel="stylesheet" href="./kit.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0b0b0f; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+           background: var(--ink); color: var(--paper); font-family: var(--font-display); }
+  .box { position: absolute; padding: 3px; }
+  .box > div { padding: 28px 32px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="wires-demo" data-width="1080" data-height="1920" data-fps="30" data-duration="6">
+  <div class="k-bg-mesh" style="position:absolute;inset:0"></div>
+  <div class="k-grain"></div>
+
+  <!-- 3D text + a line that draws on -->
+  <div class="k-h1 k-text-3d" id="head" style="position:absolute;left:90px;top:240px">MOTION</div>
+  <div class="k-line k-line-h k-line-glow" id="rule" style="position:absolute;left:90px;top:500px;width:900px"></div>
+
+  <!-- gradient-bordered cards -->
+  <div class="k-grad-border box" id="a" style="left:90px;top:620px;width:420px;height:210px">
+    <div><div class="k-h3">Card A</div><div class="k-caption">gradient border</div></div>
+  </div>
+  <div class="k-grad-border box" id="b" style="left:570px;top:620px;width:420px;height:210px">
+    <div><div class="k-h3">Card B</div><div class="k-caption">wire target</div></div>
+  </div>
+
+  <!-- a popup and a CSS 3D cube: both wired to the cards -->
+  <div class="k-toast" id="p" style="position:absolute;left:90px;top:1080px;width:420px">Popup node</div>
+
+  <div class="k-scene" style="position:absolute;left:640px;top:1010px">
+    <div class="k-cube" id="cube">
+      <div class="k-face k-face-front">F</div><div class="k-face k-face-back">B</div>
+      <div class="k-face k-face-right">R</div><div class="k-face k-face-left">L</div>
+      <div class="k-face k-face-top">T</div><div class="k-face k-face-bottom">D</div>
+    </div>
+  </div>
+
+  <div class="k-h2 k-text-grad" id="grad" style="position:absolute;left:90px;top:1520px;background-size:300% 100%">gradient slide</div>
+</div>
+
+<script src="./engine.js"></script>
+<script src="./wires.js"></script>
+<script>
+  const tl = new Timeline({ duration: 6 });
+
+  // 3D text rises, the rule draws on
+  tl.fromTo('#head', { y: 90, scale: .92, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, { start: .1, dur: .8, ease: 'outExpo' });
+  tl.fromTo('#rule', { scaleX: 0 }, { scaleX: 1 }, { start: .5, dur: .6, ease: 'outQuart' });
+
+  // popup blocks
+  tl.fromTo('#a', { y: 120, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, { start: .8, dur: .5, ease: 'outExpo' });
+  tl.fromTo('#b', { y: 120, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, { start: .95, dur: .5, ease: 'outExpo' });
+  tl.fromTo('#p', { x: -140, opacity: 0 }, { x: 0, opacity: 1 }, { start: 1.5, dur: .4, ease: 'outExpo' });
+  tl.fromTo('#cube', { scale: .4, opacity: 0, rotateY: -40 }, { scale: 1, opacity: 1, rotateY: 32 }, { start: 1.7, dur: .7, ease: 'outBack' });
+
+  // gradient animation: border runs, text slides
+  tl.fromTo('#a', { backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%' }, { start: .8, dur: 2.2, ease: 'inOutCubic' });
+  tl.fromTo('#b', { backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%' }, { start: .95, dur: 2.2, ease: 'inOutCubic' });
+  tl.fromTo('#grad', { backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%' }, { start: 1.2, dur: 2.4, ease: 'inOutCubic' });
+
+  // connectors: they re-route every frame, so they stay attached while things move
+  const wires = new WireLayer();
+  wires.link('#a', '#b', { style: 'elbow', arrow: true, dots: true, draw: [1.05, .4] });
+  wires.link('#b', '#p', { style: 'curve', bend: .2, arrow: true, draw: [1.6, .4] });
+  wires.link('#p', '#cube', { style: 'elbow', arrow: true, draw: [1.9, .4] });
+  wires.attach(tl);
+
+  tl.seek(0);
+  window.__ready = Promise.resolve(true);
+</script>
+</body>
+</html>

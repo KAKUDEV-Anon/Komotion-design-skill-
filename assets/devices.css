@@ -1,0 +1,112 @@
+/* Kaku Devices — device mockups whose display is a live slot you fill with the topic.
+ *
+ *   <div class="k-device k-device-phone">
+ *     <div class="k-screen">… any HTML, an <img>, or a <video> …</div>
+ *   </div>
+ *
+ *   <div class="k-device k-device-laptop">
+ *     <div class="k-lid"><div class="k-screen">…</div></div>
+ *     <div class="k-base"></div>
+ *   </div>
+ *
+ * Swap the display at any time: Devices.html('#phone', '<h1>Hi</h1>')  (see devices.js)
+ * Pop one in: animate scale + y + rotateX with the timeline (see shot-recipes.md).
+ * The screen is overflow:hidden with the device's inner radius, so content clips like glass.
+ */
+
+.k-device { position: relative; display: inline-block; line-height: 0; }
+.k-screen {
+  position: relative; width: 100%; height: 100%; overflow: hidden; display: block;
+  background: #05050a; line-height: 1.2;
+}
+.k-screen > * { width: 100%; height: 100%; }
+.k-screen img, .k-screen video, .k-screen canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- phone ---------- */
+.k-device-phone {
+  width: 360px; height: 740px; padding: 13px; border-radius: 58px;
+  background: linear-gradient(150deg, #3a3a45 0%, #17171d 38%, #0a0a0f 100%);
+  box-shadow: 0 46px 90px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .07);
+}
+.k-device-phone .k-screen { border-radius: 46px; }
+.k-device-phone::after {
+  content: ""; position: absolute; top: 30px; left: 50%; transform: translateX(-50%);
+  width: 112px; height: 32px; border-radius: 999px; background: #0a0a0f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.k-device-phone .k-screen > * { padding-top: 46px; }      /* clear the island */
+
+/* ---------- tablet ---------- */
+.k-device-tablet {
+  width: 640px; height: 840px; padding: 20px; border-radius: 40px;
+  background: linear-gradient(150deg, #35353f 0%, #15151b 40%, #0a0a0f 100%);
+  box-shadow: 0 46px 90px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .07);
+}
+.k-device-tablet .k-screen { border-radius: 22px; }
+
+/* ---------- laptop ---------- */
+.k-device-laptop { width: 900px; }
+.k-device-laptop .k-lid {
+  padding: 16px 16px 22px; border-radius: 20px 20px 8px 8px;
+  background: linear-gradient(160deg, #33333d 0%, #15151b 60%, #0a0a0f 100%);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .07);
+}
+.k-device-laptop .k-screen { aspect-ratio: 16 / 10; border-radius: 8px; }
+.k-device-laptop .k-base {
+  height: 26px; margin: 0 -64px; border-radius: 0 0 22px 22px;
+  background: linear-gradient(#2b2b34, #0e0e13);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+}
+.k-device-laptop .k-base::after {
+  content: ""; display: block; width: 140px; height: 8px; margin: 0 auto; border-radius: 0 0 8px 8px;
+  background: #05050a;
+}
+
+/* ---------- monitor ---------- */
+.k-device-monitor { width: 1000px; }
+.k-device-monitor .k-panel {
+  padding: 18px; border-radius: 16px;
+  background: linear-gradient(160deg, #2f2f38 0%, #131318 60%, #0a0a0f 100%);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .06);
+}
+.k-device-monitor .k-screen { aspect-ratio: 16 / 9; border-radius: 6px; }
+.k-device-monitor .k-neck { width: 90px; height: 70px; margin: 0 auto; background: linear-gradient(#22222a, #101015); }
+.k-device-monitor .k-foot { width: 300px; height: 16px; margin: 0 auto; border-radius: 0 0 14px 14px; background: linear-gradient(#2a2a33, #0c0c11); }
+
+/* ---------- watch ---------- */
+.k-device-watch { width: 280px; }
+.k-device-watch .k-band { width: 150px; height: 96px; margin: 0 auto; background: #1b1b22; }
+.k-device-watch .k-band-top { border-radius: 24px 24px 0 0; }
+.k-device-watch .k-band-bottom { border-radius: 0 0 24px 24px; }
+.k-device-watch .k-case {
+  width: 280px; height: 330px; padding: 14px; border-radius: 66px;
+  background: linear-gradient(150deg, #3a3a45 0%, #16161c 45%, #0a0a0f 100%);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .07);
+}
+.k-device-watch .k-screen { border-radius: 54px; }
+
+/* ---------- browser window ---------- */
+.k-browser {
+  width: 900px; border-radius: 16px; overflow: hidden;
+  background: #101017; border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, .5);
+}
+.k-browser .k-bar {
+  display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px;
+  background: #191922; border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.k-browser .k-dot { width: 12px; height: 12px; border-radius: 999px; background: #3a3a46; }
+.k-browser .k-url {
+  flex: 1; height: 26px; margin-left: 14px; border-radius: 8px; background: #0d0d13;
+  display: flex; align-items: center; padding: 0 12px;
+  font-size: 15px; letter-spacing: .02em; color: #7d7d8c; line-height: 1;
+}
+.k-browser .k-screen { aspect-ratio: 16 / 9; }
+
+/* ---------- shared helpers ---------- */
+.k-device-glow::before {
+  content: ""; position: absolute; inset: -60px; border-radius: 90px; z-index: -1; filter: blur(70px);
+  background: radial-gradient(closest-side, rgba(124, 92, 255, .55), transparent 70%);
+}
+.k-device-shadow { filter: drop-shadow(0 50px 90px rgba(0, 0, 0, .55)); }

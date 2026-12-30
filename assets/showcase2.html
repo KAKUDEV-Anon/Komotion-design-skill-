@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · showcase 2 (anim · 3D type · reactivity)</title>
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./anim.css">
+<link rel="stylesheet" href="./moves.css">
+<link rel="stylesheet" href="./type3d.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0b0b0f; }
+  #stage { position: relative; width: 1080px; background: var(--ink); color: var(--paper);
+           font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
+  .panel { position: relative; width: 1080px; height: 1350px; padding: 62px 64px; overflow: hidden;
+           background: radial-gradient(120% 80% at 50% 0%, #15151f 0%, #0b0b0f 62%); }
+  .pnum { font-size: 22px; letter-spacing: .3em; color: var(--accent); font-weight: 700; }
+  .ptitle { font-size: 62px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 30px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; align-content: flex-start; }
+  .tile { border: 1px solid rgba(255,255,255,.07); border-radius: 22px; background: rgba(255,255,255,.028);
+          padding: 26px 26px 20px; display: flex; flex-direction: column; justify-content: center;
+          align-items: center; gap: 16px; overflow: hidden; }
+  .tile .sample { display: flex; align-items: center; justify-content: center; width: 100%; flex: 1; }
+  .tlabel { font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: #6e6e7c; }
+  /* caption demos are scaled down so they fit a tile */
+  .capdemo .k-caps-hero .k-cap, .capdemo .k-caps-word .k-cap { font-size: 44px; padding: 0 12px; gap: 6px; }
+  .capdemo .k-caps-bottom .k-cap { bottom: 12px; padding: 0 8px; gap: 6px; }
+  .capdemo .k-caps-bottom .k-cap-w { font-size: 20px; padding: 4px 8px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="showcase2" data-width="1080" data-height="4050" data-fps="1" data-duration="1" class="k-pal-royal">
+</div>
+<script src="./engine.js"></script>
+<script src="./type3d.js"></script>
+<script src="./captions.js"></script>
+<script src="./anim.js"></script>
+<script>
+const stage = document.getElementById('stage');
+const panel = (num, title, body) => {
+  const sec = document.createElement('section');
+  sec.className = 'panel';
+  sec.innerHTML = `<div class="pnum">${num}</div><div class="ptitle">${title}</div>` + body;
+  stage.appendChild(sec);
+  return sec;
+};
+
+/* ---- 11 · animation utilities + loaders ---- */
+const animTiles = [
+  ['k-anim-float', '<div class="k-badge k-anim-float">01</div>'],
+  ['k-anim-spin', '<div class="k-ring k-anim-spin" style="width:110px;height:110px;border-width:12px"></div>'],
+  ['k-anim-pulse', '<div class="k-badge k-anim-pulse" style="width:100px;height:100px;font-size:40px">pulse</div>'],
+  ['k-anim-wobble', '<div class="k-sticker k-anim-wobble">POP!</div>'],
+  ['k-anim-shake', '<div class="k-pill k-anim-shake">error</div>'],
+  ['k-anim-flip-y', '<div class="k-card k-anim-flip-y" style="width:150px;height:110px;padding:0"></div>'],
+  ['k-anim-tilt', '<div class="k-card k-anim-tilt" style="width:150px;height:110px;padding:0"></div>'],
+  ['k-anim-bounce', '<div class="k-orb k-anim-bounce" style="width:90px;height:90px"></div>']
+];
+const loaderTiles = [
+  ['k-loader-ring', '<div class="k-loader k-loader-ring"></div>'],
+  ['k-loader-ring-2', '<div class="k-loader k-loader-ring-2"></div>'],
+  ['k-loader-arc', '<div class="k-loader k-loader-arc"></div>'],
+  ['k-loader-dots', '<div class="k-loader-dots"><i></i><i></i><i></i></div>'],
+  ['k-loader-bar', '<div class="k-loader-bar"></div>'],
+  ['k-loader-bars', '<div class="k-loader-bars"><i></i><i></i><i></i><i></i><i></i></div>'],
+  ['k-loader-orbit', '<div class="k-loader k-loader-orbit"></div>'],
+  ['k-loader-pulse', '<div class="k-loader k-loader-pulse"></div>'],
+  ['k-loader-grid', '<div class="k-loader-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'],
+  ['k-loader-skeleton', '<div class="k-loader-skeleton" style="width:170px"></div>'],
+  ['k-loader-brainrot', '<div class="k-loader-brainrot"></div>'],
+  ['k-loader-comet', '<div class="k-loader k-loader-comet"></div>']
+];
+const tile = (label, html, w) =>
+  `<div class="tile" style="width:${w}px"><div class="sample">${html}</div><div class="tlabel">${label}</div></div>`;
+panel('11 / 13', 'Animation utilities &amp; loaders',
+  `<div class="grid">${animTiles.map(([l, h]) => tile(l, h, 210)).join('')}</div>
+   <div class="grid" style="margin-top:26px">${loaderTiles.map(([l, h]) => tile(l, h, 210)).join('')}</div>`);
+
+/* ---- 12 · 3D type ---- */
+const t3 = [
+  ['#s-a', { text: 'MOTION', size: 78, depth: 22, look: 'accent', glow: true }, 'accent'],
+  ['#s-b', { text: 'SOLID', size: 78, depth: 22, look: 'solid', glow: true }, 'solid'],
+  ['#s-c', { text: 'CHROME', size: 78, depth: 22, look: 'chrome' }, 'chrome'],
+  ['#s-d', { text: 'NEON', size: 78, depth: 20, look: 'neon' }, 'neon'],
+  ['#s-e', { text: 'WARM', size: 78, depth: 22, look: 'warm' }, 'warm'],
+  ['#s-f', { text: 'DARK', size: 78, depth: 22, look: 'dark' }, 'dark'],
+  ['#s-g', { text: 'OUTLINE', size: 64, depth: 18, look: 'outline' }, 'outline'],
+  ['#s-h', { text: 'GLASS', size: 64, depth: 18, look: 'glass' }, 'glass']
+];
+const sec12 = panel('12 / 13', '3D type — Type3D looks',
+  `<div class="grid">${t3.map(([id, , name]) => `<div class="tile" style="width:420px;height:230px;${name === 'dark' ? 'background:#f4f1ea;color:#0d0c0a' : ''}"><div class="sample"><div id="${id.slice(1)}"></div></div><div class="tlabel" style="${name === 'dark' ? 'color:#6b645c' : ''}">look: ${name}</div></div>`).join('')}</div>`);
+
+/* ---- 13 · captions + ball ---- */
+const sec13 = panel('13 / 13', 'Captions &amp; the lead ball',
+  `<div class="grid">
+     <div class="tile" style="width:420px;height:260px"><div class="sample capdemo" id="cap-hero"></div><div class="tlabel">k-caps-hero</div></div>
+     <div class="tile" style="width:420px;height:260px"><div class="sample capdemo" id="cap-bottom"></div><div class="tlabel">k-caps-bottom</div></div>
+     <div class="tile" style="width:420px;height:260px"><div class="sample capdemo" id="cap-word"></div><div class="tlabel">k-caps-word</div></div>
+     <div class="tile" style="width:420px;height:260px"><div class="sample"><div class="k-box-text" style="font-size:54px">BOXED</div></div><div class="tlabel">k-box-text (filled)</div></div>
+     <div class="tile" style="width:420px;height:260px"><div class="sample"><div class="k-box-outline" style="font-size:54px">OUTLINE</div></div><div class="tlabel">k-box-outline</div></div>
+     <div class="tile" style="width:420px;height:260px"><div class="sample"><div class="k-box-pill" style="font-size:44px">pill box</div></div><div class="tlabel">k-box-pill</div></div>
+   </div>`);
+
+// mount the 3D type
+for (const [id, opts] of t3) Type3D.mount(id, opts);
+// captions: one line, shown immediately
+const line = { start: 0, end: 99, text: 'This is what it looks like',
+  words: [ {w:'This',start:0,end:1}, {w:'is',start:1,end:2}, {w:'what',start:2,end:3}, {w:'it',start:3,end:4}, {w:'looks',start:4,end:5}, {w:'like',start:5,end:6} ] };
+const mkCap = (hostId, style, cls) => {
+  const host = document.getElementById(hostId);
+  host.style.position = 'relative';
+  const c = new Captions({ style, className: cls, stage: '#' + hostId });
+  c.set({ lines: [line] });
+  c.seek(2.5);
+};
+mkCap('cap-hero', 'hero', 'k-text-3d');
+mkCap('cap-bottom', 'bottom', '');
+mkCap('cap-word', 'word', '');
+
+window.__seek = function () {};
+window.__ready = Promise.resolve(true);
+</script>
+</body>
+</html>

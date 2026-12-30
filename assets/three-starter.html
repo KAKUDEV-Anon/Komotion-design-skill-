@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-design · three.js 3D starter</title>
+<!--
+  3D starter. Needs three.js next to this file — fetch it once:
+
+    curl -sL https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js -o three.module.min.js
+
+  Render with the normal renderer:
+    node render.mjs three-starter.html -o /scratch/output/three.mp4 --width 540 --height 960 --fps 15
+
+  Rules for 3D in a composition:
+    - never use requestAnimationFrame; render only inside window.__seek(t)
+    - keep it deterministic: no Math.random(), no clock — everything from t
+    - preserveDrawingBuffer: true, setSize(w, h, false), pixelRatio 1
+    - WebGL runs in software here: draft at half size, keep geometry light
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0b0b0f; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0f; }
+  #c { display: block; width: 1080px; height: 1920px; }
+  /* 2D overlay on top of the 3D canvas: normal HTML, same timeline */
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-end;
+             justify-content: flex-end; padding: 0 90px 220px; pointer-events: none;
+             font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f2f2f4; }
+  .tag { font-size: 28px; letter-spacing: .3em; text-transform: uppercase; color: #8b8b96; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="three-starter" data-width="1080" data-height="1920" data-fps="30" data-duration="4">
+  <canvas id="c"></canvas>
+  <div class="overlay"><div class="tag" id="tag">rendered in webgl</div></div>
+</div>
+
+<script src="./engine.js"></script>
+<script type="module">
+import * as THREE from './three.module.min.js';
+
+const W = 1080, H = 1920;
+
+// ---- renderer ------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.getElementById('c'),
+  antialias: true,
+  alpha: false,
+  preserveDrawingBuffer: true,      // REQUIRED so screenshots capture the last frame
+});
+renderer.setSize(W, H, false);       // false = don't touch CSS size
+renderer.setPixelRatio(1);           // keep it 1: device scale is the frame scale
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+// ---- scene ---------------------------------------------------------------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b0b0f');
+
+const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
+camera.position.set(0, 0, 6);
+
+const mesh = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1, 0.32, 220, 32),
+  new THREE.MeshStandardMaterial({ color: '#7c5cff', roughness: 0.25, metalness: 0.4 })
+);
+scene.add(mesh);
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#1a1a2e', 1.6));
+const key = new THREE.DirectionalLight('#ffffff', 2.4);
+key.position.set(3, 5, 4);
+scene.add(key);
+const rim = new THREE.DirectionalLight('#00b3ff', 1.6);
+rim.position.set(-4, -2, -3);
+scene.add(rim);
+
+// ---- the seek contract: 3D is a pure function of t ------------------------
+// (named, so it survives the Timeline constructor, which installs its own __seek)
+const seek3d = (t) => {
+  mesh.rotation.x = t * 0.6;
+  mesh.rotation.y = t * 0.9;
+  mesh.position.y = Math.sin(t * 2) * 0.25;
+  camera.position.z = 6 - t * 0.35;
+  renderer.render(scene, camera);
+};
+
+// 2D overlay driven by the same timeline (its constructor sets window.__seek)
+const tl = new Timeline({ duration: 4 });
+tl.fromTo('#tag', { opacity: 0, y: 20 }, { opacity: 1, y: 0 }, { start: 0.4, dur: 0.6, ease: 'outCubic' });
+
+// install: one __seek that drives both
+window.__seek = (t) => { seek3d(t); tl.seek(t); };
+
+window.__ready = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { window.__seek(0); return true; });
+window.__seek(0);
+</script>
+</body>
+</html>

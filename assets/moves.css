@@ -1,0 +1,131 @@
+/* Kaku Moves — style layer.
+ *
+ *   <link rel="stylesheet" href="./moves.css">     (after kit.css and anim.css)
+ *
+ * 1. Thin, low-contrast background stripes (never a stripe you can read as a pattern).
+ * 2. The shake animation is retired — it read as a glitch at 30 fps.
+ * 3. Boxed text: text inside a filled box, an outline box or a highlight box.
+ */
+
+/* ---- 1. stripes: thin, and you must not be able to see them -----------------
+   The stripe colour is computed here from the accent at 6% — an inline
+   `--stripe` written by a composition is IGNORED, so a bright stripe cannot happen. */
+.k-stripes,
+.k-stripes-h,
+.k-stripes-v {
+  --stripe-w: 1px;
+  --stripe-gap: 56px;
+  --k-stripe-c: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.k-stripes {
+  background-image:
+    repeating-linear-gradient(0deg, var(--k-stripe-c) 0 var(--stripe-w), transparent var(--stripe-w) var(--stripe-gap)),
+    repeating-linear-gradient(90deg, var(--k-stripe-c) 0 var(--stripe-w), transparent var(--stripe-w) var(--stripe-gap)) !important;
+}
+.k-stripes-h {
+  background-image: repeating-linear-gradient(0deg, var(--k-stripe-c) 0 var(--stripe-w), transparent var(--stripe-w) var(--stripe-gap)) !important;
+}
+.k-stripes-v {
+  background-image: repeating-linear-gradient(90deg, var(--k-stripe-c) 0 var(--stripe-w), transparent var(--stripe-w) var(--stripe-gap)) !important;
+}
+.k-stripes-light { --k-stripe-c: color-mix(in srgb, var(--accent) 4%, transparent); background-color: #f6f4ef !important; }
+.k-stripes-dark { --k-stripe-c: color-mix(in srgb, var(--accent) 5%, transparent); background-color: #05060a !important; }
+
+/* ---- 2. shake is retired ------------------------------------------------ */
+.k-anim-shake,
+.k-anim-jitter { animation: none !important; }
+
+/* ---- 3. text inside a box ------------------------------------------------ */
+.k-box-text {
+  display: inline-block;
+  padding: 0.12em 0.42em;
+  border-radius: 0.18em;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.k-box-text.k-box-ink { background: var(--paper); color: var(--ink); }
+.k-box-outline {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  border: 3px solid var(--accent);
+  border-radius: 0.18em;
+  color: var(--accent);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.k-box-pill {
+  display: inline-block;
+  padding: 0.14em 0.6em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 800;
+}
+.k-box-shadow { box-shadow: 0 12px 0 var(--accent); }
+
+
+/* ---- 4. every glow is the palette's accent — no stray purple --------------
+   kit.css shipped several glows hard-coded to violet (rgba(124,92,255,…)), so on a
+   green / amber / red palette the bloom stayed purple and clashed. These override them
+   with the accent the palette actually defines. */
+.k-bloom {
+  background: radial-gradient(52% 40% at 50% 46%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 72%) !important;
+}
+.k-light-rim {
+  background: radial-gradient(70% 55% at 100% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%) !important;
+}
+.k-light-cone {
+  background: conic-gradient(from 190deg at 50% -10%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 40%) !important;
+}
+.k-glow-sm { box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 45%, transparent) !important; }
+.k-glow-md { box-shadow: 0 0 48px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 90px color-mix(in srgb, var(--accent) 28%, transparent) !important; }
+.k-glow-lg { box-shadow: 0 0 80px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 160px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 240px color-mix(in srgb, var(--accent) 18%, transparent) !important; }
+.k-text-glow { text-shadow: 0 0 28px var(--accent), 0 0 70px color-mix(in srgb, var(--accent) 60%, transparent) !important; }
+.k-bg-mesh {
+  background:
+    radial-gradient(60% 50% at 15% 10%, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 60%),
+    radial-gradient(45% 60% at 75% 100%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
+    var(--ink) !important;
+}
+.k-bg-aurora {
+  background:
+    radial-gradient(50% 40% at 20% 20%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 80% 80%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    var(--ink) !important;
+}
+
+/* ---- 5. premium palette set ------------------------------------------------
+   Deep near-black bases, one refined accent. The loud presets (acid lime, moss,
+   forest, teal, magenta) are re-tuned here to quieter, premium values, and eight
+   new premium palettes are added. Every glow still derives from --accent. */
+.k-pal-gold     { --ink:#0b0a07; --paper:#f7f3e8; --accent:#e8b44a; --muted:#8d8471; --line:rgba(255,255,255,.10); }
+.k-pal-copper   { --ink:#0c0806; --paper:#f8efe7; --accent:#d9754a; --muted:#8e7a6c; --line:rgba(255,255,255,.10); }
+.k-pal-midnight { --ink:#05070d; --paper:#eef2fb; --accent:#5b8cff; --muted:#7d8aa3; --line:rgba(255,255,255,.10); }
+.k-pal-plum     { --ink:#0a0612; --paper:#f4eefb; --accent:#a06bff; --muted:#8d82a3; --line:rgba(255,255,255,.10); }
+.k-pal-jade     { --ink:#04100d; --paper:#e9fbf5; --accent:#21c08b; --muted:#7d9c92; --line:rgba(255,255,255,.10); }
+.k-pal-ivory    { --ink:#f6f2e9; --paper:#14110c; --accent:#b3541e; --muted:#8a8172; --line:rgba(0,0,0,.12); }
+.k-pal-graphite { --ink:#0b0c0f; --paper:#e8eaef; --accent:#c8ccd6; --muted:#7e828c; --line:rgba(255,255,255,.10); }
+.k-pal-sunset   { --ink:#0e0705; --paper:#fdf1e8; --accent:#ff8a3d; --muted:#8d7b6f; --line:rgba(255,255,255,.10); }
+
+/* re-tuned: these were neon and read cheap on a dark ground */
+.k-pal-lime     { --ink:#0a0c08; --paper:#f4f6ee; --accent:#c9b458; --muted:#8b8f7c; --line:rgba(255,255,255,.10); }
+.k-pal-moss     { --ink:#060f0b; --paper:#eef6f0; --accent:#2fb37a; --muted:#7f9c8c; --line:rgba(255,255,255,.10); }
+.k-pal-forest   { --ink:#050f0a; --paper:#eef7f1; --accent:#31b07c; --muted:#7e9c8c; --line:rgba(255,255,255,.10); }
+.k-pal-teal     { --ink:#04100f; --paper:#e9fbfa; --accent:#18a9a0; --muted:#789c99; --line:rgba(255,255,255,.10); }
+.k-pal-magenta  { --ink:#0c0410; --paper:#fbf0fb; --accent:#c65cc0; --muted:#96839a; --line:rgba(255,255,255,.10); }
+
+/* ---- 6. glow is a halo, never a box --------------------------------------
+   box-shadow on a card reads as a blurred rectangle. Glows are drop-shadows
+   (they follow the element's own shape) or a radial halo behind it. */
+.k-glow-sm, .k-glow-md, .k-glow-lg { box-shadow: none !important; }
+.k-glow-sm { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 50%, transparent)) !important; }
+.k-glow-md { filter: drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 55%, transparent)) !important; }
+.k-glow-lg { filter: drop-shadow(0 0 48px color-mix(in srgb, var(--accent) 60%, transparent)) !important; }
+.k-glow-halo { position: relative; }
+.k-glow-halo::before {
+  content: ""; position: absolute; inset: -45%; border-radius: 999px; z-index: -1;
+  pointer-events: none; filter: blur(34px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%);
+}

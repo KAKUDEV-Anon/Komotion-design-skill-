@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kaku-motion-kit · asset gallery</title>
+<link rel="stylesheet" href="./kit.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0b0b0f; }
+  #stage {
+    position: relative; width: 1400px; height: 3800px; overflow: hidden;
+    background: var(--ink); color: var(--paper);
+    font-family: var(--font-display); padding: 70px 80px;
+  }
+  h2 { font-size: 30px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 46px 0 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; }
+  .swatch { width: 190px; height: 110px; border-radius: 18px; border: 1px solid var(--line); position: relative; }
+  .swatch span { position: absolute; left: 14px; bottom: 12px; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #fff; mix-blend-mode: difference; }
+  .tile { position: relative; width: 230px; height: 150px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .tile span { position: absolute; left: 14px; bottom: 12px; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+  .sample { padding: 34px 38px; border-radius: 26px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .sample .cap { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="kit-gallery" data-width="1400" data-height="3800" data-fps="1" data-duration="1">
+
+  <h2>1 · Palettes — add the class to #stage</h2>
+  <div class="row">
+    <div class="swatch k-pal-ink" style="background:#0b0b0f"><span>k-pal-ink</span></div>
+    <div class="swatch k-pal-cream" style="background:#f6f1e7"><span style="color:#141210">k-pal-cream</span></div>
+    <div class="swatch k-pal-mint" style="background:#06120e"><span>k-pal-mint</span></div>
+    <div class="swatch k-pal-sun" style="background:#120d00"><span>k-pal-sun</span></div>
+    <div class="swatch k-pal-blood" style="background:#0d0507"><span>k-pal-blood</span></div>
+    <div class="swatch k-pal-ocean" style="background:#04121c"><span>k-pal-ocean</span></div>
+  </div>
+
+  <h2>2 · Backgrounds — on #stage or a full-bleed layer</h2>
+  <div class="row">
+    <div class="tile k-bg-mesh"><span>k-bg-mesh</span></div>
+    <div class="tile k-bg-aurora"><span>k-bg-aurora</span></div>
+    <div class="tile k-bg-spot"><span>k-bg-spot</span></div>
+    <div class="tile k-bg-conic"><span>k-bg-conic</span></div>
+    <div class="tile k-bg-linear"><span>k-bg-linear</span></div>
+  </div>
+
+  <h2>3 · Textures — overlay layers, inset 0</h2>
+  <div class="row">
+    <div class="tile" style="background:#17171f"><div class="k-grain"></div><span>k-grain</span></div>
+    <div class="tile" style="background:#17171f"><div class="k-scanlines"></div><span>k-scanlines</span></div>
+    <div class="tile" style="background:#17171f"><div class="k-halftone"></div><span>k-halftone</span></div>
+    <div class="tile" style="background:#17171f"><div class="k-dots"></div><span>k-dots</span></div>
+    <div class="tile" style="background:#17171f"><div class="k-grid"></div><span>k-grid</span></div>
+    <div class="tile" style="background:#7c5cff"><div class="k-vignette"></div><span>k-vignette</span></div>
+  </div>
+
+  <h2>4 · Type treatments</h2>
+  <div class="grid2">
+    <div class="sample"><div class="cap">k-h1 · k-text-grad</div><div class="k-h1 k-text-grad" style="font-size:120px">MOTION</div></div>
+    <div class="sample"><div class="cap">k-h1 · k-text-grad-hot</div><div class="k-h1 k-text-grad-hot" style="font-size:120px">MOTION</div></div>
+    <div class="sample"><div class="cap">k-h2 · k-text-outline</div><div class="k-h2 k-text-outline">OUTLINE</div></div>
+    <div class="sample"><div class="cap">k-h2 · k-text-shadow</div><div class="k-h2 k-text-shadow">SHADOW</div></div>
+    <div class="sample"><div class="cap">k-h2 · k-text-glow</div><div class="k-h2 k-text-glow">GLOW</div></div>
+    <div class="sample"><div class="cap">k-number · k-stat</div>
+      <div class="k-stat"><div class="v">2.4M</div><div class="l">views in 48h</div></div>
+    </div>
+    <div class="sample"><div class="cap">k-h3 · k-serif</div><div class="k-h3 k-serif">Instrument Serif</div></div>
+    <div class="sample"><div class="cap">k-caption · k-mono</div><div class="k-caption">reel · 9:16 · 30 fps</div><div class="k-mono">const t = 1.25;</div></div>
+  </div>
+
+  <h2>5 · Blocks</h2>
+  <div class="grid2">
+    <div class="sample"><div class="cap">k-card</div>
+      <div class="k-card"><div class="k-h3">Glass card</div><div class="k-body" style="color:var(--muted)">backdrop blur · border · shadow</div></div>
+    </div>
+    <div class="sample"><div class="cap">k-card-solid</div>
+      <div class="k-card-solid"><div class="k-h3">Solid card</div><div class="k-body">inverted · paper on ink</div></div>
+    </div>
+    <div class="sample"><div class="cap">k-pill / k-pill-accent</div>
+      <div class="k-row"><div class="k-pill">new</div><div class="k-pill k-pill-accent">launch</div></div>
+    </div>
+    <div class="sample"><div class="cap">k-badge / k-sticker</div>
+      <div class="k-row"><div class="k-badge">01</div><div class="k-sticker">POP!</div></div>
+    </div>
+    <div class="sample"><div class="cap">k-toast</div>
+      <div class="k-toast"><div class="k-badge" style="width:52px;height:52px;border-radius:14px;font-size:22px">✓</div>Saved to library</div>
+    </div>
+    <div class="sample"><div class="cap">k-callout</div>
+      <div class="k-callout">This is the part that matters</div>
+    </div>
+    <div class="sample"><div class="cap">k-quote</div>
+      <div class="k-quote">“Make it move like it means it.”</div>
+    </div>
+    <div class="sample"><div class="cap">k-button</div>
+      <div class="k-button">Start rendering →</div>
+    </div>
+  </div>
+
+  <h2>6 · 3D blocks (CSS, no dependencies)</h2>
+  <div class="row">
+    <div class="sample k-scene"><div class="cap">k-cube + k-face-*</div>
+      <div class="k-cube" style="transform: rotateX(-18deg) rotateY(24deg)">
+        <div class="k-face k-face-front">F</div>
+        <div class="k-face k-face-back">B</div>
+        <div class="k-face k-face-right">R</div>
+        <div class="k-face k-face-left">L</div>
+        <div class="k-face k-face-top">T</div>
+        <div class="k-face k-face-bottom">D</div>
+      </div>
+    </div>
+    <div class="sample k-scene" style="width:420px"><div class="cap">k-scene + rotateY card</div>
+      <div class="k-card" style="transform: rotateY(-22deg) rotateX(8deg); width:360px">
+        <div class="k-h3">Tilted card</div>
+        <div class="k-caption">perspective 1200px</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  // static page: the renderer only needs these two globals
+  window.__seek = function () {};
+  window.__ready = Promise.resolve(true);
+</script>
+</body>
+</html>
